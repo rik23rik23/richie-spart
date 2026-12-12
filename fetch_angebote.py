@@ -1,82 +1,34 @@
 #!/usr/bin/env python3
 """
 Automatisierter Flugblatt-Daten-Fetcher für 'richie spart' (Österreich)
---------------------------------------------------------------------
-Ruft regelmäßig aktuelle Supermarkt-Angebote (BILLA, SPAR, HOFER, LIDL,
-PENNY, MÜLLER) ab, kategorisiert sie automatisch und schreibt sie in
-das Format von 'angebote.json' für die Android-APK.
+Unterstützt aktuell BILLA, LIDL und PENNY.
 """
 
+import html as html_lib
 import json
 import re
 from datetime import datetime
-from urllib.parse import quote
 from urllib.request import Request, urlopen
-from urllib.error import URLError
 
 OUTPUT_FILE = "angebote.json"
-
-TARGET_STORES = {
-    "billa": "BILLA",
-    "billa plus": "BILLA",
-    "spar": "SPAR",
-    "eurospar": "SPAR",
-    "interspar": "SPAR",
-    "hofer": "HOFER",
-    "lidl": "LIDL",
-    "penny": "PENNY",
-    "müller": "MÜLLER",
-    "mueller": "MÜLLER",
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/json"
 }
-
-SEARCH_QUERIES = [
-    "Käse", "Wurst", "Schinken", "Apfel", "Banane", "Tomaten",
-    "Erdäpfel", "Paprika", "Pasta", "Spaghetti", "Butter",
-    "Milch", "Kaffee", "Hühner", "Katzenfutter", "Waschmittel"
-]
 
 CATEGORY_RULES = {
     "Obst": ["apfel", "äpfel", "banane", "clementine", "mandarine", "birne", "erdbeere", "himbeere", "marille", "zwetschke", "kirsche", "traube", "orange", "zitrone", "kiwi", "avocado", "melone"],
     "Gemüse": ["tomate", "erdäpfel", "kartoffel", "karotte", "paprika", "zwiebel", "chinakohl", "salat", "gurke", "brokkoli", "zucchini", "melanzani", "champignon", "lauch", "knoblauch", "sellerie", "kohlrabi", "karfiol", "kraut", "fisolen", "kürbis", "spargel", "radieschen", "spinat", "rucola"],
     "Wurst": ["wurst", "extrawurst", "frankfurter", "salami", "käsekrainer", "schinken", "neuburger", "leberkäse", "kantwurst", "braunschweiger", "krakauer", "knacker", "speck", "streichwurst", "geselcht"],
-    "Käse & Milchprodukte": ["käse", "bergkäse", "emmentaler", "gouda", "edamer", "mozzarella", "camembert", "frischkäse", "milch", "butter", "teebutter", "schlagobers", "sauerrahm", "topfen", "joghurt"],
+    "Käse & Milchprodukte": ["käse", "bergkäse", "emmentaler", "gouda", "edamer", "mozzarella", "camembert", "frischkäse", "milch", "vollmilch", "butter", "teebutter", "schlagobers", "sauerrahm", "topfen", "joghurt", "bergbaron"],
     "Fleisch": ["fleisch", "hühner", "faschiertes", "schopf", "rind", "schwein", "pute", "schnitzel", "kotelett"],
-    "Tiefkühlprodukte": ["pizza", "fischstäbchen", "pommes", "tiefkühl", "eis", "cremespinat", "iglo"],
+    "Tiefkühlprodukte": ["pizza", "fischstäbchen", "pommes", "tiefkühl", "eis", "cremespinat", "iglo", "dorsch", "lachs"],
     "Konserven": ["thunfisch", "mais", "polpa", "dose", "pasta", "spaghetti", "penne", "nudeln", "fusilli", "hörnchen"],
     "Tier Nahrung": ["katzenfutter", "hundefutter", "whiskas", "purina", "pedigree", "dreamies", "cesar"],
     "Waschmittel": ["waschmittel", "persil", "ariel", "lenor", "weichspüler", "fewa", "tandil"],
     "Kosmetika": ["nivea", "duschgel", "shampoo", "zahnpasta", "deo", "creme"],
     "Kaffee & Getränke": ["kaffee", "espresso", "dallmayr", "jacobs", "tchibo", "meinl", "lavazza"]
 }
-
-BROWSER_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "de-AT,de;q=0.9,en;q=0.8",
-    "Referer": "https://www.marktguru.at/"
-}
-
-# Notfall-Datensatz, falls Cloud-IPs von allen Quellen blockiert werden
-FALLBACK_PRODUCTS = [
-    {"id": 1001, "name": "Bergbaron Käse geschnitten", "brand": "Schärdinger", "category": "Käse & Milchprodukte", "store": "BILLA", "price": 2.49, "oldPrice": 3.99, "unit": "250 g Packung", "flyerPage": 3, "tags": ["Käse & Milchprodukte", "Bergbaron", "Käse", "Schärdinger"]},
-    {"id": 1002, "name": "Barilla Spaghetti Nr. 5", "brand": "Barilla", "category": "Konserven", "store": "SPAR", "price": 1.19, "oldPrice": 1.99, "unit": "500 g Packung", "flyerPage": 5, "tags": ["Konserven", "Pasta", "Spaghetti", "Barilla"]},
-    {"id": 1003, "name": "Österreichische Erdäpfel festkochend", "brand": "Zurück zum Ursprung", "category": "Gemüse", "store": "HOFER", "price": 1.49, "oldPrice": 2.49, "unit": "2 kg Sack", "flyerPage": 2, "tags": ["Gemüse", "Erdäpfel", "Kartoffel"]},
-    {"id": 1004, "name": "Extrawurst geschnitten", "brand": "Tann", "category": "Wurst", "store": "SPAR", "price": 1.39, "oldPrice": 2.19, "unit": "200 g Packung", "flyerPage": 4, "tags": ["Wurst", "Extrawurst", "Tann"]},
-    {"id": 1005, "name": "Gala Äpfel Klasse I", "brand": "Da komm ich her!", "category": "Obst", "store": "BILLA", "price": 1.79, "oldPrice": 2.79, "unit": "1,5 kg Packung", "flyerPage": 1, "tags": ["Obst", "Apfel", "Äpfel"]},
-    {"id": 1006, "name": "Teebutter Österreichisch", "brand": "Milfina", "category": "Käse & Milchprodukte", "store": "HOFER", "price": 1.89, "oldPrice": 2.69, "unit": "250 g Stück", "flyerPage": 6, "tags": ["Käse & Milchprodukte", "Butter", "Teebutter"]},
-    {"id": 1007, "name": "Rispentomaten aromatisch", "brand": "Marktfrisch", "category": "Gemüse", "store": "LIDL", "price": 1.49, "oldPrice": 2.29, "unit": "500 g Packung", "flyerPage": 2, "tags": ["Gemüse", "Tomate", "Rispentomaten"]},
-    {"id": 1008, "name": "Recheis Goldmarke Hörnchen", "brand": "Recheis", "category": "Konserven", "store": "PENNY", "price": 1.29, "oldPrice": 2.19, "unit": "500 g Packung", "flyerPage": 7, "tags": ["Konserven", "Pasta", "Hörnchen", "Recheis"]}
-]
-
-
-def normalize_store(raw_store: str):
-    if not raw_store:
-        return None
-    key = raw_store.strip().lower()
-    for pattern, mapped in TARGET_STORES.items():
-        if pattern in key:
-            return mapped
-    return None
 
 
 def detect_category(title: str) -> str:
@@ -89,13 +41,8 @@ def detect_category(title: str) -> str:
 
 def generate_tags(title: str, brand: str, category: str) -> list:
     words = re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", f"{title} {brand}")
-    stopwords = {"stück", "packung", "becher", "flasche", "dose", "gramm", "liter", "oder", "ohne", "extra", "frisch", "feine", "verschiedene", "sorten"}
+    stopwords = {"stück", "packung", "becher", "flasche", "dose", "gramm", "liter", "oder", "ohne", "extra", "frisch", "feine"}
     tags = [category]
-    lower_title = title.lower()
-    if any(w in lower_title for w in ["spaghetti", "penne", "fusilli", "hörnchen", "nudeln", "pasta"]):
-        tags.append("Pasta")
-    if any(w in lower_title for w in ["erdäpfel", "kartoffel"]):
-        tags.append("Erdäpfel")
     for w in words:
         cap = w.capitalize()
         if w.lower() not in stopwords and cap not in tags:
@@ -105,85 +52,166 @@ def generate_tags(title: str, brand: str, category: str) -> list:
     return tags
 
 
-def fetch_marktguru() -> list:
-    """Ruft aktuelle AT-Flugblatt-Angebote über Marktguru ab."""
+def fetch_billa(start_id: int) -> list:
     items = []
-    seen_keys = set()
-    current_id = 1000
+    url = "https://shop.billa.at/api/product-discovery/products?filter=promotion&pageSize=80"
+    try:
+        raw = json.loads(urlopen(Request(url, headers=HEADERS), timeout=15).read().decode("utf-8"))
+        for idx, entry in enumerate(raw.get("results", [])):
+            if not entry.get("inPromotion"):
+                continue
+            name = entry.get("name")
+            price_obj = entry.get("price") or {}
+            reg = price_obj.get("regular") or {}
+            std = price_obj.get("standard") or {}
+            cents = reg.get("value") or std.get("value")
+            if not name or not cents:
+                continue
 
-    for query in SEARCH_QUERIES:
-        url = (
-            f"https://api.marktguru.at/api/v1/offers/search"
-            f"?as=web&limit=40&offset=0&q={quote(query)}&zipCode=1010"
-        )
-        req = Request(url, headers=BROWSER_HEADERS)
-        try:
-            with urlopen(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                results = data.get("results") or []
-                for entry in results:
-                    advertiser = (entry.get("advertiser") or {}).get("name", "")
-                    store = normalize_store(advertiser)
-                    if not store:
-                        continue
+            price_val = round(float(cents) / 100.0, 2)
+            crossed = price_obj.get("crossed") or std.get("value")
+            old_val = round(float(crossed) / 100.0, 2) if crossed and float(crossed) > float(cents) else round(price_val * 1.3, 2)
 
-                    product = entry.get("product") or {}
-                    name = product.get("name") or entry.get("description")
-                    brand_obj = entry.get("brand") or {}
-                    brand = brand_obj.get("name") or store
-                    price = entry.get("price")
-                    old_price = entry.get("oldPrice")
-                    unit_obj = entry.get("unit") or {}
-                    quantity = entry.get("quantity")
-                    unit_name = unit_obj.get("shortName") or unit_obj.get("name") or "Packung"
-                    unit = f"{quantity} {unit_name}".strip() if quantity else unit_name
+            brand_obj = entry.get("brand")
+            brand = brand_obj.get("name") if isinstance(brand_obj, dict) else (brand_obj or "BILLA")
+            unit = entry.get("volumeLabelShort") or entry.get("packageLabel") or "Packung"
+            category = detect_category(name)
 
-                    if not name or not price:
-                        continue
+            items.append({
+                "id": start_id + len(items),
+                "name": str(name).strip(),
+                "brand": str(brand).strip(),
+                "category": category,
+                "store": "BILLA",
+                "price": price_val,
+                "oldPrice": old_val,
+                "unit": str(unit).strip(),
+                "flyerPage": (idx % 20) + 1,
+                "tags": generate_tags(name, brand, category)
+            })
+    except Exception as exc:
+        print(f"[Hinweis] BILLA Fehler: {exc}")
+    return items
 
-                    dedup_key = f"{store}:{name.lower()}:{price}"
-                    if dedup_key in seen_keys:
-                        continue
-                    seen_keys.add(dedup_key)
 
-                    price_val = round(float(price), 2)
-                    old_val = round(float(old_price), 2) if old_price and float(old_price) > price_val else round(price_val * 1.35, 2)
-                    category = detect_category(name)
+def fetch_lidl(start_id: int) -> list:
+    items = []
+    url = "https://www.lidl.at/p/api/gridboxes/AT/de?max=80"
+    try:
+        raw = json.loads(urlopen(Request(url, headers=HEADERS), timeout=15).read().decode("utf-8"))
+        if not isinstance(raw, list):
+            return items
+        for idx, entry in enumerate(raw):
+            name = entry.get("fullTitle") or entry.get("title")
+            price_obj = entry.get("price") or {}
+            price_num = price_obj.get("price")
+            if not name or not price_num:
+                continue
 
-                    items.append({
-                        "id": current_id,
-                        "name": str(name).strip(),
-                        "brand": str(brand).strip(),
-                        "category": category,
-                        "store": store,
-                        "price": price_val,
-                        "oldPrice": old_val,
-                        "unit": str(unit).strip(),
-                        "flyerPage": (current_id % 16) + 1,
-                        "tags": generate_tags(name, brand, category)
-                    })
-                    current_id += 1
-        except (URLError, Exception) as exc:
-            print(f"[Hinweis] Abruf für '{query}' fehlgeschlagen: {exc}")
+            price_val = round(float(price_num), 2)
+            old_num = price_obj.get("oldPrice")
+            old_val = round(float(old_num), 2) if old_num and float(old_num) > price_val else round(price_val * 1.25, 2)
 
+            brand_obj = entry.get("brand")
+            brand = brand_obj.get("name") if isinstance(brand_obj, dict) else (brand_obj or "LIDL")
+            pkg = price_obj.get("packaging") or {}
+            unit = pkg.get("text") if isinstance(pkg, dict) else "Packung"
+            category = detect_category(name)
+
+            items.append({
+                "id": start_id + len(items),
+                "name": str(name).strip(),
+                "brand": str(brand).strip(),
+                "category": category,
+                "store": "LIDL",
+                "price": price_val,
+                "oldPrice": old_val,
+                "unit": str(unit or "Packung").strip(),
+                "flyerPage": (idx % 16) + 1,
+                "tags": generate_tags(name, brand, category)
+            })
+    except Exception as exc:
+        print(f"[Hinweis] LIDL Fehler: {exc}")
+    return items
+
+
+def fetch_penny(start_id: int) -> list:
+    items = []
+    url = "https://www.penny.at/angebote"
+    try:
+        raw_html = urlopen(Request(url, headers=HEADERS), timeout=15).read().decode("utf-8", errors="ignore")
+        tiles = re.findall(r'data-test="product-tile"[^>]*>.*?(?=data-test="product-tile"|$)', raw_html, re.S)
+        for idx, tile in enumerate(tiles):
+            slug_match = re.search(r'data-teaser-name="([^"]+)"', tile)
+            raw_name = html_lib.unescape(slug_match.group(1)).strip().rstrip("*") if slug_match else ""
+            texts = [
+                re.sub(r"\s+", " ", html_lib.unescape(t)).strip()
+                for t in re.findall(r">([^<]+)<", tile)
+                if re.sub(r"\s+", " ", html_lib.unescape(t)).strip()
+            ]
+            if not raw_name and texts:
+                raw_name = texts[0].rstrip("*")
+            if not raw_name:
+                continue
+
+            # Ersten Einzelpreis im Format "0,80 €" oder "1,99 €" (ohne Grundpreis-Präfix) suchen
+            found_prices = []
+            for txt in texts:
+                m = re.match(r"^(\d{1,3},\d{2})\s*€$", txt)
+                if m:
+                    found_prices.append(round(float(m.group(1).replace(",", ".")), 2))
+            if not found_prices:
+                continue
+
+            price_val = found_prices[0]
+            old_val = max(found_prices[1:]) if len(found_prices) > 1 and max(found_prices[1:]) > price_val else round(price_val * 1.25, 2)
+
+            brand = "PENNY"
+            for txt in texts[1:4]:
+                if "•" in txt:
+                    brand = txt.split("•", 1)[1].strip() or "PENNY"
+                    break
+
+            unit = "Packung"
+            for txt in texts[1:5]:
+                if re.search(r"\b(g|kg|ml|l|liter|stück|packung|becher|dose|flasche)\b", txt, re.I) and "€" not in txt and "gültig" not in txt.lower():
+                    unit = txt
+                    break
+
+            category = detect_category(raw_name)
+            items.append({
+                "id": start_id + len(items),
+                "name": raw_name,
+                "brand": brand,
+                "category": category,
+                "store": "PENNY",
+                "price": price_val,
+                "oldPrice": old_val,
+                "unit": unit,
+                "flyerPage": (idx % 12) + 1,
+                "tags": generate_tags(raw_name, brand, category)
+            })
+    except Exception as exc:
+        print(f"[Hinweis] PENNY Fehler: {exc}")
     return items
 
 
 def main():
-    all_products = fetch_marktguru()
+    all_products = []
+    all_products.extend(fetch_billa(1000))
+    all_products.extend(fetch_lidl(2000))
+    all_products.extend(fetch_penny(3000))
 
-    # Falls API blockiert war: bestehende Produkte behalten oder Fallback nutzen
     if not all_products:
         try:
             with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
-                existing = json.load(f)
-                all_products = existing.get("products", [])
+                all_products = json.load(f).get("products", [])
         except FileNotFoundError:
             all_products = []
 
     if not all_products:
-        print("[Hinweis] Verwende kuratierten Basis-Datensatz als Fallback.")
-        all_products = FALLBACK_PRODUCTS
+        print("[Abbruch] Keine Angebote abgerufen – vorhandene Datei bleibt unverändert.")
+        return
 
     payload = {
         "updatedAt": datetime.now().strftime("%d.%m.%Y %H:%M"),

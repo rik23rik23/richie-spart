@@ -1,136 +1,885 @@
 {
-  "updatedAt": "12.12.2026 09:15",
-  "count": 8,
+  "updatedAt": "12.12.2026 11:17",
+  "count": 52,
   "products": [
     {
-      "id": 1001,
-      "name": "Bergbaron Käse geschnitten",
-      "brand": "Schärdinger",
-      "category": "Käse & Milchprodukte",
+      "id": 1000,
+      "name": "Iglo Pazifischer Polar-Dorsch paniert",
+      "brand": "iglo",
+      "category": "Tiefkühlprodukte",
       "store": "BILLA",
-      "price": 2.49,
-      "oldPrice": 3.99,
-      "unit": "250 g Packung",
-      "flyerPage": 3,
+      "price": 5.99,
+      "oldPrice": 8.99,
+      "unit": "g",
+      "flyerPage": 1,
       "tags": [
-        "Käse & Milchprodukte",
-        "Bergbaron",
-        "Käse",
-        "Schärdinger"
+        "Tiefkühlprodukte",
+        "Iglo",
+        "Pazifischer",
+        "Polar",
+        "Dorsch",
+        "Paniert"
+      ]
+    },
+    {
+      "id": 1001,
+      "name": "Softis Taschentücher",
+      "brand": "Softis",
+      "category": "Konserven",
+      "store": "BILLA",
+      "price": 4.49,
+      "oldPrice": 5.99,
+      "unit": "Packung",
+      "flyerPage": 9,
+      "tags": [
+        "Konserven",
+        "Softis",
+        "Taschentücher"
       ]
     },
     {
       "id": 1002,
-      "name": "Barilla Spaghetti Nr. 5",
-      "brand": "Barilla",
-      "category": "Konserven",
-      "store": "SPAR",
-      "price": 1.19,
-      "oldPrice": 1.99,
-      "unit": "500 g Packung",
-      "flyerPage": 5,
+      "name": "Iglo Kochsalat mit Erbsen",
+      "brand": "iglo",
+      "category": "Gemüse",
+      "store": "BILLA",
+      "price": 2.79,
+      "oldPrice": 3.99,
+      "unit": "g",
+      "flyerPage": 13,
       "tags": [
-        "Konserven",
-        "Pasta",
-        "Spaghetti",
-        "Barilla"
+        "Gemüse",
+        "Iglo",
+        "Kochsalat",
+        "Erbsen"
       ]
     },
     {
       "id": 1003,
-      "name": "Österreichische Erdäpfel festkochend",
-      "brand": "Zurück zum Ursprung",
-      "category": "Gemüse",
-      "store": "HOFER",
-      "price": 1.49,
-      "oldPrice": 2.49,
-      "unit": "2 kg Sack",
-      "flyerPage": 2,
+      "name": "Kuner Mayonnaise 50%",
+      "brand": "Kuner",
+      "category": "Konserven",
+      "store": "BILLA",
+      "price": 1.79,
+      "oldPrice": 2.39,
+      "unit": "ml",
+      "flyerPage": 20,
       "tags": [
-        "Gemüse",
-        "Erdäpfel",
-        "Kartoffel"
+        "Konserven",
+        "Kuner",
+        "Mayonnaise"
       ]
     },
     {
       "id": 1004,
-      "name": "Extrawurst geschnitten",
-      "brand": "Tann",
-      "category": "Wurst",
-      "store": "SPAR",
-      "price": 1.39,
-      "oldPrice": 2.19,
-      "unit": "200 g Packung",
-      "flyerPage": 4,
+      "name": "Darbo Orangen Marmelade",
+      "brand": "Darbo",
+      "category": "Obst",
+      "store": "BILLA",
+      "price": 3.79,
+      "oldPrice": 4.19,
+      "unit": "g",
+      "flyerPage": 6,
       "tags": [
-        "Wurst",
-        "Extrawurst",
-        "Tann"
+        "Obst",
+        "Darbo",
+        "Orangen",
+        "Marmelade"
       ]
     },
     {
       "id": 1005,
-      "name": "Gala Äpfel Klasse I",
-      "brand": "Da komm ich her!",
-      "category": "Obst",
+      "name": "Iglo Bunter Beerenmix",
+      "brand": "iglo",
+      "category": "Tiefkühlprodukte",
       "store": "BILLA",
-      "price": 1.79,
-      "oldPrice": 2.79,
-      "unit": "1,5 kg Packung",
-      "flyerPage": 1,
+      "price": 4.19,
+      "oldPrice": 5.99,
+      "unit": "g",
+      "flyerPage": 16,
       "tags": [
-        "Obst",
-        "Apfel",
-        "Äpfel"
+        "Tiefkühlprodukte",
+        "Iglo",
+        "Bunter",
+        "Beerenmix"
       ]
     },
     {
-      "id": 1006,
-      "name": "Teebutter Österreichisch",
-      "brand": "Milfina",
+      "id": 2000,
+      "name": "DELUXE Lachs Carpaccio",
+      "brand": "DELUXE",
+      "category": "Tiefkühlprodukte",
+      "store": "LIDL",
+      "price": 3.99,
+      "oldPrice": 4.99,
+      "unit": "Je 123 g",
+      "flyerPage": 1,
+      "tags": [
+        "Tiefkühlprodukte",
+        "Deluxe",
+        "Lachs",
+        "Carpaccio"
+      ]
+    },
+    {
+      "id": 2001,
+      "name": "DELUXE Lachs Carpaccio (Lachscarpaccio mit Parmesansplitter)",
+      "brand": "DELUXE",
+      "category": "Tiefkühlprodukte",
+      "store": "LIDL",
+      "price": 3.99,
+      "oldPrice": 4.99,
+      "unit": "Je 123 g",
+      "flyerPage": 2,
+      "tags": [
+        "Tiefkühlprodukte",
+        "Deluxe",
+        "Lachs",
+        "Carpaccio",
+        "Lachscarpaccio",
+        "Parmesansplitter"
+      ]
+    },
+    {
+      "id": 2002,
+      "name": "Dulano Selection Schwarzwälder Schinken",
+      "brand": "Dulano Selection",
+      "category": "Wurst",
+      "store": "LIDL",
+      "price": 1.99,
+      "oldPrice": 2.99,
+      "unit": "Je 200 g",
+      "flyerPage": 3,
+      "tags": [
+        "Wurst",
+        "Dulano",
+        "Selection",
+        "Schwarzwälder",
+        "Schinken"
+      ]
+    },
+    {
+      "id": 2003,
+      "name": "Deluxe MSC Thunfisch-Steaks",
+      "brand": "Deluxe",
+      "category": "Konserven",
+      "store": "LIDL",
+      "price": 5.49,
+      "oldPrice": 6.86,
+      "unit": "Ja 225 g",
+      "flyerPage": 4,
+      "tags": [
+        "Konserven",
+        "Deluxe",
+        "Thunfisch",
+        "Steaks"
+      ]
+    },
+    {
+      "id": 2004,
+      "name": "DELUXE Italienische Wurstspezialitäten",
+      "brand": "DELUXE",
+      "category": "Wurst",
+      "store": "LIDL",
+      "price": 1.99,
+      "oldPrice": 2.49,
+      "unit": "Je 100 g",
+      "flyerPage": 5,
+      "tags": [
+        "Wurst",
+        "Deluxe",
+        "Italienische",
+        "Wurstspezialitäten"
+      ]
+    },
+    {
+      "id": 2005,
+      "name": "DELUXE Italienische Wurstspezialitäten (Salami Milano)",
+      "brand": "DELUXE",
+      "category": "Wurst",
+      "store": "LIDL",
+      "price": 1.99,
+      "oldPrice": 2.49,
+      "unit": "Je 100 g",
+      "flyerPage": 6,
+      "tags": [
+        "Wurst",
+        "Deluxe",
+        "Italienische",
+        "Wurstspezialitäten",
+        "Salami",
+        "Milano"
+      ]
+    },
+    {
+      "id": 2006,
+      "name": "DELUXE Italienische Wurstspezialitäten (Spianata)",
+      "brand": "DELUXE",
+      "category": "Wurst",
+      "store": "LIDL",
+      "price": 1.99,
+      "oldPrice": 2.49,
+      "unit": "Je 100 g",
+      "flyerPage": 7,
+      "tags": [
+        "Wurst",
+        "Deluxe",
+        "Italienische",
+        "Wurstspezialitäten",
+        "Spianata"
+      ]
+    },
+    {
+      "id": 2007,
+      "name": "DELUXE Italienische Wurstspezialitäten (Mortadella Bolog. m Pist.)",
+      "brand": "DELUXE",
+      "category": "Wurst",
+      "store": "LIDL",
+      "price": 1.99,
+      "oldPrice": 2.49,
+      "unit": "Je 100 g",
+      "flyerPage": 8,
+      "tags": [
+        "Wurst",
+        "Deluxe",
+        "Italienische",
+        "Wurstspezialitäten",
+        "Mortadella",
+        "Bolog"
+      ]
+    },
+    {
+      "id": 2008,
+      "name": "Kania Saucen-Box",
+      "brand": "Kania",
+      "category": "Konserven",
+      "store": "LIDL",
+      "price": 4.99,
+      "oldPrice": 6.24,
+      "unit": "Je 5x 130 ml",
+      "flyerPage": 14,
+      "tags": [
+        "Konserven",
+        "Kania",
+        "Saucen"
+      ]
+    },
+    {
+      "id": 2009,
+      "name": "Favorina Gewürz Spekulatius",
+      "brand": "Favorina",
+      "category": "Konserven",
+      "store": "LIDL",
+      "price": 1.79,
+      "oldPrice": 2.24,
+      "unit": "Je 600 g",
+      "flyerPage": 15,
+      "tags": [
+        "Konserven",
+        "Favorina",
+        "Gewürz",
+        "Spekulatius"
+      ]
+    },
+    {
+      "id": 2010,
+      "name": "MILBONA Joghurt nach griechischer Art",
+      "brand": "MILBONA",
       "category": "Käse & Milchprodukte",
-      "store": "HOFER",
-      "price": 1.89,
-      "oldPrice": 2.69,
-      "unit": "250 g Stück",
+      "store": "LIDL",
+      "price": 2.59,
+      "oldPrice": 3.23,
+      "unit": "Je 1 kg",
+      "flyerPage": 4,
+      "tags": [
+        "Käse & Milchprodukte",
+        "Milbona",
+        "Joghurt",
+        "Nach",
+        "Griechischer"
+      ]
+    },
+    {
+      "id": 2011,
+      "name": "MILBONA Joghurt nach griechischer Art (2 % Fett)",
+      "brand": "MILBONA",
+      "category": "Käse & Milchprodukte",
+      "store": "LIDL",
+      "price": 2.59,
+      "oldPrice": 3.23,
+      "unit": "Je 1 kg",
+      "flyerPage": 5,
+      "tags": [
+        "Käse & Milchprodukte",
+        "Milbona",
+        "Joghurt",
+        "Nach",
+        "Griechischer",
+        "Fett"
+      ]
+    },
+    {
+      "id": 2012,
+      "name": "MILBONA Joghurt nach griechischer Art (10 % Fett)",
+      "brand": "MILBONA",
+      "category": "Käse & Milchprodukte",
+      "store": "LIDL",
+      "price": 2.59,
+      "oldPrice": 3.23,
+      "unit": "Je 1 kg",
       "flyerPage": 6,
       "tags": [
         "Käse & Milchprodukte",
-        "Butter",
-        "Teebutter"
+        "Milbona",
+        "Joghurt",
+        "Nach",
+        "Griechischer",
+        "Fett"
       ]
     },
     {
-      "id": 1007,
-      "name": "Rispentomaten aromatisch",
-      "brand": "Marktfrisch",
-      "category": "Gemüse",
-      "store": "LIDL",
-      "price": 1.49,
-      "oldPrice": 2.29,
-      "unit": "500 g Packung",
-      "flyerPage": 2,
-      "tags": [
-        "Gemüse",
-        "Tomate",
-        "Rispentomaten"
-      ]
-    },
-    {
-      "id": 1008,
-      "name": "Recheis Goldmarke Hörnchen",
-      "brand": "Recheis",
+      "id": 2013,
+      "name": "Allini Prosecco Spumante Magnum",
+      "brand": "Allini",
       "category": "Konserven",
-      "store": "PENNY",
-      "price": 1.29,
-      "oldPrice": 2.19,
-      "unit": "500 g Packung",
+      "store": "LIDL",
+      "price": 9.99,
+      "oldPrice": 12.49,
+      "unit": "Je 1,5 l",
       "flyerPage": 7,
       "tags": [
         "Konserven",
-        "Pasta",
-        "Hörnchen",
-        "Recheis"
+        "Allini",
+        "Prosecco",
+        "Spumante",
+        "Magnum"
+      ]
+    },
+    {
+      "id": 2014,
+      "name": "Blühpflanze in Keramik",
+      "brand": "LIDL",
+      "category": "Konserven",
+      "store": "LIDL",
+      "price": 4.99,
+      "oldPrice": 6.24,
+      "unit": "Je",
+      "flyerPage": 8,
+      "tags": [
+        "Konserven",
+        "Blühpflanze",
+        "Keramik",
+        "Lidl"
+      ]
+    },
+    {
+      "id": 2015,
+      "name": "Deluxe Roquefort AOP",
+      "brand": "Deluxe",
+      "category": "Konserven",
+      "store": "LIDL",
+      "price": 2.79,
+      "oldPrice": 3.49,
+      "unit": "Je 100 g",
+      "flyerPage": 9,
+      "tags": [
+        "Konserven",
+        "Deluxe",
+        "Roquefort"
+      ]
+    },
+    {
+      "id": 3000,
+      "name": "Formil Haltbare Vollmilch",
+      "brand": "Schärdinger",
+      "category": "Käse & Milchprodukte",
+      "store": "PENNY",
+      "price": 0.8,
+      "oldPrice": 1.0,
+      "unit": "1 liter Packung",
+      "flyerPage": 1,
+      "tags": [
+        "Käse & Milchprodukte",
+        "Formil",
+        "Haltbare",
+        "Vollmilch",
+        "Schärdinger"
+      ]
+    },
+    {
+      "id": 3001,
+      "name": "Pingui",
+      "brand": "Kinder",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 1.69,
+      "oldPrice": 2.19,
+      "unit": "120 g Packung",
+      "flyerPage": 2,
+      "tags": [
+        "Konserven",
+        "Pingui",
+        "Kinder"
+      ]
+    },
+    {
+      "id": 3002,
+      "name": "Happy Day",
+      "brand": "Rauch",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 1.89,
+      "oldPrice": 2.36,
+      "unit": "1 liter Packung",
+      "flyerPage": 3,
+      "tags": [
+        "Konserven",
+        "Happy",
+        "Rauch"
+      ]
+    },
+    {
+      "id": 3003,
+      "name": "Happy Day",
+      "brand": "Rauch",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 1.89,
+      "oldPrice": 2.36,
+      "unit": "1 liter Packung",
+      "flyerPage": 4,
+      "tags": [
+        "Konserven",
+        "Happy",
+        "Rauch"
+      ]
+    },
+    {
+      "id": 3004,
+      "name": "Happy Day",
+      "brand": "Rauch",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 1.89,
+      "oldPrice": 2.36,
+      "unit": "1 liter Packung",
+      "flyerPage": 5,
+      "tags": [
+        "Konserven",
+        "Happy",
+        "Rauch"
+      ]
+    },
+    {
+      "id": 3005,
+      "name": "Avocado",
+      "brand": "PENNY",
+      "category": "Obst",
+      "store": "PENNY",
+      "price": 0.79,
+      "oldPrice": 0.99,
+      "unit": "Packung",
+      "flyerPage": 6,
+      "tags": [
+        "Obst",
+        "Avocado",
+        "Penny"
+      ]
+    },
+    {
+      "id": 3006,
+      "name": "Cremereiniger",
+      "brand": "Cif",
+      "category": "Kosmetika",
+      "store": "PENNY",
+      "price": 2.19,
+      "oldPrice": 2.45,
+      "unit": "750 ml Flasche",
+      "flyerPage": 7,
+      "tags": [
+        "Kosmetika",
+        "Cremereiniger"
+      ]
+    },
+    {
+      "id": 3007,
+      "name": "Röstgemüse 4 Jahreszeiten",
+      "brand": "Iglo",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 1.99,
+      "oldPrice": 2.49,
+      "unit": "400 g Packung",
+      "flyerPage": 8,
+      "tags": [
+        "Konserven",
+        "Röstgemüse",
+        "Jahreszeiten",
+        "Iglo"
+      ]
+    },
+    {
+      "id": 3008,
+      "name": "Würzmischung",
+      "brand": "Vegeta",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 2.99,
+      "oldPrice": 4.79,
+      "unit": "500 g Beutel",
+      "flyerPage": 9,
+      "tags": [
+        "Konserven",
+        "Würzmischung",
+        "Vegeta"
+      ]
+    },
+    {
+      "id": 3009,
+      "name": "Gefüllte Lebkuchenherzen",
+      "brand": "Douceur",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 2.09,
+      "oldPrice": 2.99,
+      "unit": "300 g Packung",
+      "flyerPage": 10,
+      "tags": [
+        "Konserven",
+        "Gefüllte",
+        "Lebkuchenherzen",
+        "Douceur"
+      ]
+    },
+    {
+      "id": 3010,
+      "name": "Maxi King",
+      "brand": "Kinder",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 1.69,
+      "oldPrice": 1.99,
+      "unit": "105 g Packung",
+      "flyerPage": 11,
+      "tags": [
+        "Konserven",
+        "Maxi",
+        "King",
+        "Kinder"
+      ]
+    },
+    {
+      "id": 3011,
+      "name": "Polardorsch",
+      "brand": "Iglo",
+      "category": "Tiefkühlprodukte",
+      "store": "PENNY",
+      "price": 4.49,
+      "oldPrice": 5.61,
+      "unit": "400 g Packung",
+      "flyerPage": 12,
+      "tags": [
+        "Tiefkühlprodukte",
+        "Polardorsch",
+        "Iglo"
+      ]
+    },
+    {
+      "id": 3012,
+      "name": "Festtagsschinken",
+      "brand": "Radatz",
+      "category": "Wurst",
+      "store": "PENNY",
+      "price": 0.85,
+      "oldPrice": 1.06,
+      "unit": "1 kg Stück",
+      "flyerPage": 1,
+      "tags": [
+        "Wurst",
+        "Festtagsschinken",
+        "Radatz"
+      ]
+    },
+    {
+      "id": 3013,
+      "name": "Bourbon Whiskey",
+      "brand": "Jim Beam",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 11.99,
+      "oldPrice": 14.99,
+      "unit": "0,7 liter Flasche",
+      "flyerPage": 2,
+      "tags": [
+        "Konserven",
+        "Bourbon",
+        "Whiskey",
+        "Beam"
+      ]
+    },
+    {
+      "id": 3014,
+      "name": "Clementinen",
+      "brand": "PENNY",
+      "category": "Obst",
+      "store": "PENNY",
+      "price": 2.49,
+      "oldPrice": 3.11,
+      "unit": "1,5 kg Netz",
+      "flyerPage": 3,
+      "tags": [
+        "Obst",
+        "Clementinen",
+        "Penny"
+      ]
+    },
+    {
+      "id": 3015,
+      "name": "Mayonnaise",
+      "brand": "Kuner",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 1.69,
+      "oldPrice": 2.11,
+      "unit": "250 ml Tube",
+      "flyerPage": 4,
+      "tags": [
+        "Konserven",
+        "Mayonnaise",
+        "Kuner"
+      ]
+    },
+    {
+      "id": 3016,
+      "name": "Rotkraut",
+      "brand": "Iglo",
+      "category": "Gemüse",
+      "store": "PENNY",
+      "price": 2.14,
+      "oldPrice": 2.68,
+      "unit": "600 g Packung",
+      "flyerPage": 5,
+      "tags": [
+        "Gemüse",
+        "Rotkraut",
+        "Iglo"
+      ]
+    },
+    {
+      "id": 3017,
+      "name": "Heineken",
+      "brand": "Heineken",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 0.99,
+      "oldPrice": 1.24,
+      "unit": "0,33 liter Flasche",
+      "flyerPage": 6,
+      "tags": [
+        "Konserven",
+        "Heineken"
+      ]
+    },
+    {
+      "id": 3018,
+      "name": "Belgische Meeresfrüchte",
+      "brand": "Best Moments",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 2.99,
+      "oldPrice": 3.79,
+      "unit": "250 g Packung",
+      "flyerPage": 7,
+      "tags": [
+        "Konserven",
+        "Belgische",
+        "Meeresfrüchte",
+        "Best",
+        "Moments"
+      ]
+    },
+    {
+      "id": 3019,
+      "name": "Schokolade",
+      "brand": "Schogetten",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 0.99,
+      "oldPrice": 1.24,
+      "unit": "100 g Tafel",
+      "flyerPage": 8,
+      "tags": [
+        "Konserven",
+        "Schokolade",
+        "Schogetten"
+      ]
+    },
+    {
+      "id": 3020,
+      "name": "Polardorsch",
+      "brand": "Iglo",
+      "category": "Tiefkühlprodukte",
+      "store": "PENNY",
+      "price": 4.49,
+      "oldPrice": 5.61,
+      "unit": "400 g Packung",
+      "flyerPage": 9,
+      "tags": [
+        "Tiefkühlprodukte",
+        "Polardorsch",
+        "Iglo"
+      ]
+    },
+    {
+      "id": 3021,
+      "name": "Früchtegarten-Tee",
+      "brand": "Teekanne",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 2.49,
+      "oldPrice": 3.11,
+      "unit": "20 Teebeutel Packung",
+      "flyerPage": 10,
+      "tags": [
+        "Konserven",
+        "Früchtegarten",
+        "Teekanne"
+      ]
+    },
+    {
+      "id": 3022,
+      "name": "Polardorsch",
+      "brand": "Iglo",
+      "category": "Tiefkühlprodukte",
+      "store": "PENNY",
+      "price": 2.99,
+      "oldPrice": 3.74,
+      "unit": "300 g Packung",
+      "flyerPage": 11,
+      "tags": [
+        "Tiefkühlprodukte",
+        "Polardorsch",
+        "Iglo"
+      ]
+    },
+    {
+      "id": 3023,
+      "name": "Creamy Blue",
+      "brand": "Castello",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 2.59,
+      "oldPrice": 3.24,
+      "unit": "150 g Stück",
+      "flyerPage": 12,
+      "tags": [
+        "Konserven",
+        "Creamy",
+        "Blue",
+        "Castello"
+      ]
+    },
+    {
+      "id": 3024,
+      "name": "Früchtegarten-Tee",
+      "brand": "Teekanne",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 2.49,
+      "oldPrice": 3.11,
+      "unit": "20 Teebeutel Packung",
+      "flyerPage": 1,
+      "tags": [
+        "Konserven",
+        "Früchtegarten",
+        "Teekanne"
+      ]
+    },
+    {
+      "id": 3025,
+      "name": "Milchschnitte",
+      "brand": "Kinder",
+      "category": "Käse & Milchprodukte",
+      "store": "PENNY",
+      "price": 1.69,
+      "oldPrice": 2.19,
+      "unit": "140 g Packung",
+      "flyerPage": 2,
+      "tags": [
+        "Käse & Milchprodukte",
+        "Milchschnitte",
+        "Kinder"
+      ]
+    },
+    {
+      "id": 3026,
+      "name": "Trüffelpralinen",
+      "brand": "Best Moments",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 3.29,
+      "oldPrice": 3.99,
+      "unit": "200 g Karton",
+      "flyerPage": 3,
+      "tags": [
+        "Konserven",
+        "Trüffelpralinen",
+        "Best",
+        "Moments"
+      ]
+    },
+    {
+      "id": 3027,
+      "name": "Sauvignon Blanc",
+      "brand": "Erzherzog Johann",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 4.99,
+      "oldPrice": 6.24,
+      "unit": "0,75 liter Flasche",
+      "flyerPage": 4,
+      "tags": [
+        "Konserven",
+        "Sauvignon",
+        "Blanc",
+        "Erzherzog",
+        "Johann"
+      ]
+    },
+    {
+      "id": 3028,
+      "name": "Gelber Muskateller",
+      "brand": "Erzherzog Johann",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 4.99,
+      "oldPrice": 6.24,
+      "unit": "0,75 liter Flasche",
+      "flyerPage": 5,
+      "tags": [
+        "Konserven",
+        "Gelber",
+        "Muskateller",
+        "Erzherzog",
+        "Johann"
+      ]
+    },
+    {
+      "id": 3029,
+      "name": "Mein Welschriesling",
+      "brand": "Meine Weine",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 2.66,
+      "oldPrice": 3.33,
+      "unit": "0,75 liter Flasche",
+      "flyerPage": 6,
+      "tags": [
+        "Konserven",
+        "Mein",
+        "Welschriesling",
+        "Meine",
+        "Weine"
       ]
     }
   ]
