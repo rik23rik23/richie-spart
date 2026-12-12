@@ -55,7 +55,7 @@ def generate_tags(title: str, brand: str, category: str) -> list:
 
 def fetch_billa(start_id: int) -> list:
     items = []
-    url = "https://shop.billa.at/api/product-discovery/products?filter=promotion&pageSize=80"
+    url = "https://shop.billa.at/api/product-discovery/products?filter=promotion&pageSize=200"
     try:
         raw = json.loads(urlopen(Request(url, headers=HEADERS), timeout=15).read().decode("utf-8"))
         for idx, entry in enumerate(raw.get("results", [])):
@@ -97,7 +97,7 @@ def fetch_billa(start_id: int) -> list:
 
 def fetch_lidl(start_id: int) -> list:
     items = []
-    url = "https://www.lidl.at/p/api/gridboxes/AT/de?max=80"
+    url = "https://www.lidl.at/p/api/gridboxes/AT/de?max=200"
     try:
         raw = json.loads(urlopen(Request(url, headers=HEADERS), timeout=15).read().decode("utf-8"))
         if not isinstance(raw, list):
