@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>richie spart – Supermarkt Preisvergleich</title>
+    <!-- Tailwind CSS für modernes, responsives Design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Benachrichtigungs-Banner (Toast statt alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navigation -->
+    <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-40 shadow-lg shadow-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-brand-600 text-white p-2.5 rounded-xl shadow-md shadow-brand-500/20">
+                    <i class="fa-solid fa-basket-shopping text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white">richie <span class="text-brand-400">spart</span></h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">Aktuelle Angebote &amp; Top-5 Preisvergleich (AT)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span id="live-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-emerald-950/80 text-emerald-300 border border-emerald-800/70">
+                    <span id="live-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="live-sync-text">Stand: KW 50</span>
+                </span>
+                <button onclick="manualRefreshLiveData()" title="Preise jetzt aktualisieren" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-brand-400 border border-slate-700 rounded-xl text-xs transition">
+                    <i id="sync-spin-icon" class="fa-solid fa-arrows-rotate"></i>
+                </button>
+                <button onclick="toggleShoppingListModal()" class="relative bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 px-3 sm:px-3.5 py-2 rounded-xl font-medium text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-brand-400"></i>
+                    <span class="hidden sm:inline">Merkliste</span>
+                    <span id="watchlist-badge" class="bg-brand-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hauptbereich -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+        <!-- 1. Sektion: reine Such-Tag-Verwaltung & Mehrfachauswahl -->
+        <section class="bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-lg shadow-black/20 border border-slate-800 space-y-5 relative z-10">
+            <!-- Neuen Such-Tag hinzufügen -->
+            <form onsubmit="event.preventDefault(); addNewTagFromInput();" class="flex flex-col sm:flex-row gap-2.5">
+                <div class="relative flex-grow flex items-center">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-hashtag text-brand-400"></i>
+                    </div>
+                    <input 
+                        type="text"
+                        enterkeyhint="done"
+                        autocomplete="off"
+                        id="new-tag-input" 
+                        placeholder="Neuen Such-Tag hinzufügen (z.B. Pizza, Bio, Persil, Milch...)" 
+                        class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition text-sm sm:text-base"
+                    >
+                </div>
+                <button type="submit" class="px-5 py-3 bg-brand-600 hover:bg-brand-500 active:bg-brand-700 text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm shrink-0">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tag hinzufügen</span>
+                </button>
+            </form>
+
+            <!-- Verfügbare & eigene Such-Tags (Mehrfachauswahl + Entfernen) -->
+            <div class="space-y-3 pt-2 border-t border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-tags text-brand-400"></i> Such-Tags auswählen (Mehrfachwahl) oder mit × entfernen:
+                    </span>
+                    <div class="flex items-center gap-3">
+                        <button id="reset-selection-btn" onclick="clearSelectedTags()" class="hidden text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                            <i class="fa-solid fa-xmark"></i> Auswahl aufheben
+                        </button>
+                        <button onclick="resetTagsToDefault()" class="text-xs font-medium text-slate-400 hover:text-slate-200 flex items-center gap-1" title="Standard-Tags wiederherstellen">
+                            <i class="fa-solid fa-rotate-left"></i> Standard-Tags
+                        </button>
+                    </div>
+                </div>
+
+                <div id="tags-container" class="flex flex-wrap gap-2 touch-manipulation">
+                    <!-- Such-Tags werden dynamisch per JS gerendert -->
+                </div>
+            </div>
+
+            <!-- Aktiv / Inaktiv Option: Extrem-Preis & Wochenend-Aktionen -->
+            <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-rose-950/70 text-rose-400 border border-rose-800/70 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-bold text-slate-100 block">Extrem-Preis &amp; Wochenend-Aktionen</span>
+                        <span class="text-xs text-slate-400">Nur Fr–Sa Wochenend-Kracher &amp; Extrem-Rabatte (ab -38%) hervorheben und filtern</span>
+                    </div>
+                </div>
+                <button type="button" id="extrem-toggle-btn" role="switch" aria-checked="false" onclick="toggleExtremDeals()"
+                        class="self-start sm:self-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700/80">
+                    <span id="extrem-toggle-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500 transition-colors"></span>
+                    <span id="extrem-toggle-label">Inaktiv</span>
+                    <span id="extrem-toggle-pill" class="w-9 h-5 rounded-full bg-slate-700 relative transition-colors inline-flex items-center p-0.5">
+                        <span id="extrem-toggle-knob" class="w-4 h-4 rounded-full bg-slate-200 shadow-sm transform transition-transform translate-x-0"></span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Spezial-Sektion: Extrem-Preis & Wochenend-Aktionen (sichtbar wenn Aktiv) -->
+        <section id="extrem-deals-section" class="hidden bg-gradient-to-br from-rose-950/60 via-slate-900 to-slate-900 p-5 sm:p-6 rounded-2xl border border-rose-800/70 shadow-lg shadow-black/20 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-600 text-white mb-1">
+                        <i class="fa-solid fa-fire"></i> NUR KURZE ZEIT • FR &amp; SA
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                        Alle aktuellen Extrem-Preis &amp; Wochenend-Rabatte
+                    </h2>
+                    <p id="extrem-subtitle" class="text-xs sm:text-sm text-slate-400">Kombinierbar mit deinen gewählten Such-Tags</p>
+                </div>
+                <span id="extrem-count-badge" class="self-start sm:self-auto px-3 py-1 bg-rose-950/90 text-rose-300 border border-rose-800 rounded-full text-xs font-bold">
+                    0 Aktionen
+                </span>
+            </div>
+            <div id="extrem-deals-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Extrem- & Wochenend-Karten werden per JS eingefügt -->
+            </div>
+        </section>
+
+        <!-- 2. Sektion: TOP 5 ERGEBNISSE (Highlight-Box) -->
+        <section id="top5-section" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-400"></i> Top 5 Bestpreis-Ergebnisse
+                    </h2>
+                    <p id="top5-subtitle" class="text-sm text-slate-400">Die 5 günstigsten Flugblatt-Treffer für deine aktuelle Auswahl</p>
+                </div>
+                <span id="result-count-badge" class="self-start sm:self-auto px-3 py-1 bg-slate-800 text-slate-300 border border-slate-700 rounded-full text-xs font-semibold">
+                    0 Treffer gefunden
+                </span>
+            </div>
+
+            <!-- Top 5 Karten Grid -->
+            <div id="top5-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- Top 5 Karten werden per JS eingefügt -->
+            </div>
+        </section>
+
+        <!-- 3. Sektion: Alle weiteren Flugblatt-Treffer & Produktdatenbank -->
+        <section class="space-y-4 pt-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-database text-slate-500"></i> Alle weiteren Flugblatt-Ergebnisse
+                </h3>
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                    <span>Sortiert nach: <strong class="text-slate-200">Günstigster Preis</strong></span>
+                </div>
+            </div>
+
+            <!-- Liste der restlichen Ergebnisse -->
+            <div id="all-results-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Weitere Produktkarten werden per JS eingefügt -->
+            </div>
+
+            <!-- Leer-Zustand (falls nichts gefunden wurde) -->
+            <div id="empty-state" class="hidden bg-slate-900 rounded-2xl border border-slate-800 p-12 text-center space-y-3">
+                <div class="w-16 h-16 bg-slate-800 text-slate-400 rounded-full flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100">Keine Flugblatt-Angebote gefunden</h3>
+                <p class="text-sm text-slate-400 max-w-md mx-auto">Für deine gewählten Such-Tags wurden aktuell keine Aktionen gefunden. Wähle einen anderen Tag aus oder füge einen neuen Tag hinzu.</p>
+                <button onclick="clearSelectedTags()" class="mt-2 inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-xl text-sm font-medium hover:bg-brand-500 transition">
+                    <i class="fa-solid fa-rotate-left"></i> Alle Angebote anzeigen
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. Sektion: Direkte Links zu aktuellen Flugblättern (dezent am Schluss platziert) -->
+        <section aria-label="Aktuelle Flugblätter" class="pt-6 border-t border-slate-800">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-slate-500"></i> Direkt zu den aktuellen Flugblättern
+                </h2>
+                <span class="text-[11px] text-slate-500">Externe Links öffnen</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="flyer-links-container">
+                <!-- Wird dynamisch per JS befüllt -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Merkliste Modal -->
+    <div id="watchlist-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-2xl max-w-lg w-full shadow-2xl border border-slate-800 overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                <h3 class="font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-brand-400"></i> Meine Einkaufs-Merkliste
+                </h3>
+                <button onclick="toggleShoppingListModal()" class="text-slate-400 hover:text-slate-200 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="watchlist-items" class="p-5 overflow-y-auto space-y-3 flex-grow">
+                <!-- Merklisten-Einträge -->
+            </div>
+            <div class="p-4 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-slate-400 block">Geschätzte Gesamtsumme:</span>
+                    <span id="watchlist-total" class="text-lg font-extrabold text-brand-400">€ 0,00</span>
+                </div>
+                <button onclick="clearWatchlist()" class="px-4 py-2 text-sm text-rose-400 hover:bg-rose-950/60 rounded-xl font-medium transition">
+                    Liste leeren
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p>© 2026 richie spart – Alle Preise inkl. MwSt., solange der Vorrat reicht.</p>
+            <p id="footer-sync-info">Live-Daten-Schnittstelle aktiv • Offline-Fallback integriert.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Anwendungslogik & Produktdatenbank -->
+    <script>
+        // ==========================================
+        // 0. AUTOMATISIERTER LIVE-DATEN-FETCHER URL
+        // ==========================================
+        // Trage hier nach dem Anlegen deines GitHub-Repos deine Raw-JSON-URL ein:
+        // Beispiel: "https://raw.githubusercontent.com/DEIN-NAME/richie-spart-data/main/angebote.json"
+        const LIVE_FEED_URL = "./angebote.json";
+
+        // ==========================================
+        // 1. SUPERMARKT FLUGBLATT LINKS & METADATEN
+        // ==========================================
+        const SUPERMARKETS = {
+            "BILLA": {
+                name: "BILLA",
+                color: "bg-yellow-400 text-red-700 border-yellow-500",
+                badgeBg: "bg-yellow-950/80 text-yellow-300 border-yellow-700/70",
+                flyerUrl: "https://www.billa.at/flugblatt",
+                validUntil: "Mi, 16.12.",
+                icon: "fa-store"
+            },
+            "SPAR": {
+                name: "SPAR",
+                color: "bg-red-600 text-white border-red-700",
+                badgeBg: "bg-red-950/80 text-red-300 border-red-800/70",
+                flyerUrl: "https://www.spar.at/flugblatt",
+                validUntil: "Mi, 16.12.",
+                icon: "fa-tree"
+            },
+            "HOFER": {
+                name: "HOFER",
+                color: "bg-blue-700 text-white border-blue-800",
+                badgeBg: "bg-blue-950/80 text-blue-300 border-blue-800/70",
+                flyerUrl: "https://www.hofer.at/de/angebote/flugblatt.html",
+                validUntil: "Sa, 19.12.",
+                icon: "fa-tags"
+            },
+            "LIDL": {
+                name: "LIDL",
+                color: "bg-blue-600 text-yellow-300 border-yellow-400",
+                badgeBg: "bg-sky-950/80 text-sky-300 border-sky-800/70",
+                flyerUrl: "https://www.lidl.at/c/flugblatt/s10008005",
+                validUntil: "Sa, 19.12.",
+                icon: "fa-percent"
+            },
+            "PENNY": {
+                name: "PENNY",
+                color: "bg-red-700 text-yellow-300 border-red-800",
+                badgeBg: "bg-rose-950/80 text-rose-300 border-rose-800/70",
+                flyerUrl: "https://www.penny.at/flugblatt",
+                validUntil: "Mi, 16.12.",
+                icon: "fa-bag-shopping"
+            },
+            "MÜLLER": {
+                name: "MÜLLER",
+                color: "bg-orange-500 text-white border-orange-600",
+                badgeBg: "bg-orange-950/80 text-orange-300 border-orange-800/70",
+                flyerUrl: "https://www.mueller.at/prospekte/",
+                validUntil: "Sa, 19.12.",
+                icon: "fa-sparkles"
+            }
+        };
+
+        // ==========================================
+        // 2. PRODUKTDATENBANK (OFFLINE-FALLBACK & BASIS)
+        // ==========================================
+        let PRODUCT_DATABASE = [
+            // OBST
+            { id: 1, name: "Steirische Gala Äpfel", brand: "Da komm' ich her!", category: "Obst", store: "BILLA", price: 1.49, oldPrice: 2.79, unit: "1 kg Tasse", flyerPage: 2, tags: ["Äpfel", "Obst", "Steiermark"] },
+            { id: 2, name: "Bio Bananen Fairtrade", brand: "Zurück zum Ursprung", category: "Obst", store: "HOFER", price: 1.39, oldPrice: 1.99, unit: "per kg", flyerPage: 4, tags: ["Bananen", "Bio", "Obst"] },
+            { id: 3, name: "Spanische Clementinen", brand: "SPAR Natur*pur", category: "Obst", store: "SPAR", price: 1.79, oldPrice: 2.99, unit: "1 kg Netz", flyerPage: 3, tags: ["Clementinen", "Mandarinen", "Obst", "Bio"] },
+            { id: 4, name: "Heidelbeeren Riesenpackung", brand: "Marktliebe", category: "Obst", store: "LIDL", price: 2.49, oldPrice: 3.99, unit: "300 g Becher", flyerPage: 5, tags: ["Beeren", "Heidelbeeren", "Obst"] },
+            { id: 5, name: "Österreichische Birnen Kaiser Alexander", brand: "Ich bin Österreich", category: "Obst", store: "PENNY", price: 1.59, oldPrice: 2.49, unit: "1 kg", flyerPage: 2, tags: ["Birnen", "Obst"] },
+            { id: 66, name: "Wachauer Marillen handverlesen", brand: "Da komm' ich her!", category: "Obst", store: "BILLA", price: 2.99, oldPrice: 4.79, unit: "500 g Tasse", flyerPage: 2, tags: ["Marillen", "Aprikosen", "Wachau", "Obst"] },
+            { id: 67, name: "Österreichische Zwetschken", brand: "SPAR Regional", category: "Obst", store: "SPAR", price: 1.89, oldPrice: 2.99, unit: "1 kg Tasse", flyerPage: 3, tags: ["Zwetschken", "Pflaumen", "Obst"] },
+            { id: 68, name: "Heimische Herzkirschen", brand: "Zurück zum Ursprung", category: "Obst", store: "HOFER", price: 2.79, oldPrice: 4.49, unit: "500 g", flyerPage: 4, tags: ["Kirschen", "Obst"] },
+            { id: 69, name: "Österreichische Erdbeeren", brand: "Da komm' ich her!", category: "Obst", store: "BILLA", price: 2.29, oldPrice: 3.69, unit: "500 g Schale", flyerPage: 2, tags: ["Erdbeeren", "Beeren", "Obst"] },
+            { id: 70, name: "Bio Himbeeren aus Österreich", brand: "SPAR Natur*pur", category: "Obst", store: "SPAR", price: 1.99, oldPrice: 2.99, unit: "125 g Schale", flyerPage: 3, tags: ["Himbeeren", "Beeren", "Bio", "Obst"] },
+            { id: 71, name: "Rote Ribisel heimisch", brand: "Ich bin Österreich", category: "Obst", store: "PENNY", price: 1.69, oldPrice: 2.59, unit: "250 g", flyerPage: 2, tags: ["Ribisel", "Johannisbeeren", "Beeren", "Obst"] },
+            { id: 72, name: "Kernlose Weintrauben hell", brand: "Marktliebe", category: "Obst", store: "LIDL", price: 1.79, oldPrice: 2.89, unit: "500 g Packung", flyerPage: 4, tags: ["Weintrauben", "Trauben", "Obst"] },
+            { id: 73, name: "Saftorangen 2 kg Netz", brand: "Gartenkrone", category: "Obst", store: "HOFER", price: 2.49, oldPrice: 3.79, unit: "2 kg Netz", flyerPage: 5, tags: ["Orangen", "Zitrusfrüchte", "Obst"] },
+            { id: 74, name: "Bio Zitronen unbehandelt", brand: "BILLA Bio", category: "Obst", store: "BILLA", price: 1.49, oldPrice: 2.29, unit: "500 g Netz", flyerPage: 3, tags: ["Zitronen", "Bio", "Zitrusfrüchte", "Obst"] },
+            { id: 75, name: "Grüne Kiwis 6er Tasse", brand: "Marktliebe", category: "Obst", store: "LIDL", price: 1.59, oldPrice: 2.49, unit: "6 Stück", flyerPage: 5, tags: ["Kiwi", "Kiwis", "Obst"] },
+            { id: 76, name: "Genussreife Hass Avocado 2er Pack", brand: "SPAR Premium", category: "Obst", store: "SPAR", price: 2.29, oldPrice: 3.49, unit: "2 Stück", flyerPage: 4, tags: ["Avocado", "Obst"] },
+            { id: 77, name: "Gelbe Nektarinen saftig", brand: "Ich bin Österreich", category: "Obst", store: "PENNY", price: 1.79, oldPrice: 2.79, unit: "1 kg Tasse", flyerPage: 3, tags: ["Nektarinen", "Pfirsiche", "Obst"] },
+            { id: 78, name: "Kernarme Wassermelone", brand: "Gartenkrone", category: "Obst", store: "HOFER", price: 0.89, oldPrice: 1.49, unit: "per kg", flyerPage: 4, tags: ["Wassermelone", "Melone", "Obst"] },
+
+            // GEMÜSE
+            { id: 6, name: "Rispentomaten aus Österreich", brand: "BILLA Bio", category: "Gemüse", store: "BILLA", price: 1.69, oldPrice: 2.89, unit: "500 g Tasse", flyerPage: 3, tags: ["Tomaten", "Bio", "Gemüse"] },
+            { id: 7, name: "Waldviertler Erdäpfel festkochend", brand: "SPAR Regional", category: "Gemüse", store: "SPAR", price: 1.99, oldPrice: 3.49, unit: "2,5 kg Sack", flyerPage: 4, tags: ["Erdäpfel", "Kartoffeln", "Gemüse"] },
+            { id: 8, name: "Bio Karotten", brand: "Bio Natura", category: "Gemüse", store: "LIDL", price: 0.99, oldPrice: 1.59, unit: "1 kg Sack", flyerPage: 6, tags: ["Karotten", "Bio", "Gemüse"] },
+            { id: 9, name: "Paprika Tricolore Mix", brand: "Gartenkrone", category: "Gemüse", store: "HOFER", price: 1.49, oldPrice: 2.29, unit: "500 g Packung", flyerPage: 5, tags: ["Paprika", "Gemüse"] },
+            { id: 10, name: "Zwiebeln gelb heimisch", brand: "Ich bin Österreich", category: "Gemüse", store: "PENNY", price: 0.89, oldPrice: 1.49, unit: "1 kg Netz", flyerPage: 3, tags: ["Zwiebeln", "Gemüse"] },
+            { id: 52, name: "Heimischer Chinakohl frisch", brand: "Da komm' ich her!", category: "Gemüse", store: "BILLA", price: 1.19, oldPrice: 1.99, unit: "per kg", flyerPage: 3, tags: ["Chinakohl", "Kohl", "Salat", "Gemüse"] },
+            { id: 53, name: "Österreichischer Häuptelsalat", brand: "SPAR Regional", category: "Gemüse", store: "SPAR", price: 0.99, oldPrice: 1.69, unit: "per Stück", flyerPage: 2, tags: ["Häuptelsalat", "Salat", "Salate", "Gemüse"] },
+            { id: 54, name: "Bio Vogerlsalat gewaschen", brand: "Zurück zum Ursprung", category: "Gemüse", store: "HOFER", price: 1.29, oldPrice: 1.99, unit: "150 g Schale", flyerPage: 4, tags: ["Vogerlsalat", "Salat", "Salate", "Bio", "Gemüse"] },
+            { id: 55, name: "Rote Spitzpaprika knackig", brand: "Marktliebe", category: "Gemüse", store: "LIDL", price: 1.39, oldPrice: 2.29, unit: "500 g Packung", flyerPage: 5, tags: ["Paprika", "Spitzpaprika", "Gemüse"] },
+            { id: 56, name: "Eisbergsalat frisch", brand: "Ich bin Österreich", category: "Gemüse", store: "PENNY", price: 0.89, oldPrice: 1.49, unit: "per Stück", flyerPage: 2, tags: ["Eisbergsalat", "Salat", "Salate", "Gemüse"] },
+            { id: 57, name: "Bio Feldgurken heimisch", brand: "SPAR Natur*pur", category: "Gemüse", store: "SPAR", price: 0.79, oldPrice: 1.39, unit: "per Stück", flyerPage: 3, tags: ["Gurke", "Gurken", "Salat", "Bio", "Gemüse"] },
+            { id: 58, name: "Frischer Brokkoli", brand: "Gartenkrone", category: "Gemüse", store: "HOFER", price: 1.19, oldPrice: 1.89, unit: "500 g", flyerPage: 5, tags: ["Brokkoli", "Gemüse"] },
+            { id: 59, name: "Grüne Zucchini frisch", brand: "Da komm' ich her!", category: "Gemüse", store: "BILLA", price: 1.19, oldPrice: 1.89, unit: "500 g Packung", flyerPage: 4, tags: ["Zucchini", "Gemüse"] },
+            { id: 60, name: "Bio Zucchini Österreich", brand: "SPAR Natur*pur", category: "Gemüse", store: "SPAR", price: 1.39, oldPrice: 2.19, unit: "500 g", flyerPage: 3, tags: ["Zucchini", "Bio", "Gemüse"] },
+            { id: 61, name: "Frische Melanzani", brand: "Marktliebe", category: "Gemüse", store: "LIDL", price: 1.29, oldPrice: 2.09, unit: "per Stück", flyerPage: 5, tags: ["Melanzani", "Aubergine", "Gemüse"] },
+            { id: 62, name: "Braune Champignons heimisch", brand: "Zurück zum Ursprung", category: "Gemüse", store: "HOFER", price: 1.49, oldPrice: 2.29, unit: "400 g Tasse", flyerPage: 4, tags: ["Champignons", "Pilze", "Bio", "Gemüse"] },
+            { id: 63, name: "Frischer Porree / Lauch", brand: "Ich bin Österreich", category: "Gemüse", store: "PENNY", price: 0.99, oldPrice: 1.59, unit: "per Stück", flyerPage: 3, tags: ["Lauch", "Porree", "Suppengemüse", "Gemüse"] },
+            { id: 64, name: "Österreichischer Knoblauch", brand: "BILLA Bio", category: "Gemüse", store: "BILLA", price: 1.49, oldPrice: 2.29, unit: "200 g Netz", flyerPage: 3, tags: ["Knoblauch", "Bio", "Gemüse"] },
+            { id: 65, name: "Knackiger Stangensellerie", brand: "Gartenkrone", category: "Gemüse", store: "HOFER", price: 1.09, oldPrice: 1.69, unit: "per Stück", flyerPage: 5, tags: ["Sellerie", "Stangensellerie", "Gemüse"] },
+            { id: 79, name: "Heimischer Kohlrabi frisch", brand: "Da komm' ich her!", category: "Gemüse", store: "BILLA", price: 0.79, oldPrice: 1.29, unit: "per Stück", flyerPage: 3, tags: ["Kohlrabi", "Gemüse"] },
+            { id: 80, name: "Österreichischer Karfiol weiß", brand: "SPAR Regional", category: "Gemüse", store: "SPAR", price: 1.69, oldPrice: 2.69, unit: "per Stück", flyerPage: 2, tags: ["Karfiol", "Blumenkohl", "Gemüse"] },
+            { id: 81, name: "Frisches Weißkraut heimisch", brand: "Ich bin Österreich", category: "Gemüse", store: "PENNY", price: 0.99, oldPrice: 1.59, unit: "per kg", flyerPage: 3, tags: ["Kraut", "Weißkraut", "Gemüse"] },
+            { id: 82, name: "Österreichisches Rotkraut", brand: "Zurück zum Ursprung", category: "Gemüse", store: "HOFER", price: 1.19, oldPrice: 1.79, unit: "per kg", flyerPage: 4, tags: ["Rotkraut", "Blaukraut", "Kraut", "Bio", "Gemüse"] },
+            { id: 83, name: "Grüne Fisolen knackig", brand: "Marktliebe", category: "Gemüse", store: "LIDL", price: 1.79, oldPrice: 2.79, unit: "500 g Packung", flyerPage: 5, tags: ["Fisolen", "Bohnen", "Gemüse"] },
+            { id: 84, name: "Steirischer Hokkaido Kürbis", brand: "Da komm' ich her!", category: "Gemüse", store: "BILLA", price: 1.29, oldPrice: 2.19, unit: "per kg", flyerPage: 2, tags: ["Kürbis", "Hokkaido", "Steiermark", "Gemüse"] },
+            { id: 85, name: "Gekochte Rote Rüben vakuumiert", brand: "SPAR Natur*pur", category: "Gemüse", store: "SPAR", price: 1.39, oldPrice: 2.09, unit: "500 g Packung", flyerPage: 4, tags: ["Rote Rüben", "Rote Bete", "Bio", "Gemüse"] },
+            { id: 86, name: "Knollensellerie / Zeller heimisch", brand: "Gartenkrone", category: "Gemüse", store: "HOFER", price: 1.19, oldPrice: 1.89, unit: "per kg", flyerPage: 5, tags: ["Sellerie", "Zeller", "Suppengemüse", "Gemüse"] },
+            { id: 87, name: "Marchfelder Grünspargel", brand: "Da komm' ich her!", category: "Gemüse", store: "BILLA", price: 2.99, oldPrice: 4.49, unit: "500 g Bund", flyerPage: 2, tags: ["Spargel", "Grünspargel", "Marchfeld", "Gemüse"] },
+            { id: 88, name: "Heimische Radieschen Bund", brand: "Ich bin Österreich", category: "Gemüse", store: "PENNY", price: 0.69, oldPrice: 1.19, unit: "per Bund", flyerPage: 2, tags: ["Radieschen", "Salat", "Gemüse"] },
+            { id: 89, name: "Frische Jungzwiebel Bund", brand: "SPAR Regional", category: "Gemüse", store: "SPAR", price: 0.79, oldPrice: 1.29, unit: "per Bund", flyerPage: 3, tags: ["Jungzwiebel", "Frühlingszwiebel", "Zwiebeln", "Gemüse"] },
+            { id: 90, name: "Suppengrün / Suppengemüse Tasse", brand: "Gartenkrone", category: "Gemüse", store: "HOFER", price: 1.29, oldPrice: 1.99, unit: "500 g Tasse", flyerPage: 4, tags: ["Suppengemüse", "Suppengrün", "Petersilienwurzel", "Karotten", "Gemüse"] },
+            { id: 91, name: "Bio Pastinaken heimisch", brand: "Zurück zum Ursprung", category: "Gemüse", store: "HOFER", price: 1.49, oldPrice: 2.29, unit: "500 g Packung", flyerPage: 4, tags: ["Pastinaken", "Wurzelgemüse", "Bio", "Gemüse"] },
+            { id: 92, name: "Frischer Fenchel", brand: "Marktliebe", category: "Gemüse", store: "LIDL", price: 1.39, oldPrice: 2.19, unit: "500 g", flyerPage: 5, tags: ["Fenchel", "Gemüse"] },
+            { id: 93, name: "Italienischer Rucola gewaschen", brand: "BILLA Bio", category: "Gemüse", store: "BILLA", price: 1.19, oldPrice: 1.89, unit: "125 g Schale", flyerPage: 3, tags: ["Rucola", "Salat", "Bio", "Gemüse"] },
+            { id: 94, name: "Frischer Blattspinat jung", brand: "SPAR Natur*pur", category: "Gemüse", store: "SPAR", price: 1.59, oldPrice: 2.39, unit: "300 g Beutel", flyerPage: 3, tags: ["Spinat", "Blattspinat", "Bio", "Gemüse"] },
+            { id: 95, name: "Zuckererbsen / Zuckerschoten", brand: "Marktliebe", category: "Gemüse", store: "LIDL", price: 1.69, oldPrice: 2.49, unit: "200 g Packung", flyerPage: 5, tags: ["Erbsen", "Zuckererbsen", "Gemüse"] },
+
+            // WURST
+            { id: 11, name: "Feine Extrawurst geschnitten", brand: "Tann", category: "Wurst", store: "SPAR", price: 1.29, oldPrice: 2.19, unit: "200 g Packung", flyerPage: 8, tags: ["Extrawurst", "Wurst", "Jause"] },
+            { id: 12, name: "Original Wiener Frankfurter", brand: "Radatz", category: "Wurst", store: "BILLA", price: 2.79, oldPrice: 4.29, unit: "360 g Packung", flyerPage: 7, tags: ["Frankfurter", "Würstel", "Wurst"] },
+            { id: 13, name: "Bergsteiger Salami geschnitten", brand: "Hofstädter", category: "Wurst", store: "BILLA", price: 1.89, oldPrice: 2.99, unit: "150 g", flyerPage: 9, tags: ["Salami", "Wurst"] },
+            { id: 14, name: "Käsekrainer 4 Stück", brand: "Landhof", category: "Wurst", store: "HOFER", price: 2.99, oldPrice: 4.19, unit: "400 g Packung", flyerPage: 10, tags: ["Käsekrainer", "Wurst", "Grillen"] },
+            { id: 15, name: "Putenschinken extra zart", brand: "Pikok", category: "Wurst", store: "LIDL", price: 1.39, oldPrice: 1.99, unit: "150 g", flyerPage: 9, tags: ["Schinken", "Pute", "Wurst"] },
+            { id: 96, name: "Original Neuburger geschnitten", brand: "Neuburger", category: "Wurst", store: "BILLA", price: 2.49, oldPrice: 3.79, unit: "150 g Packung", flyerPage: 8, tags: ["Neuburger", "Wurst", "Jause"] },
+            { id: 97, name: "Österreichischer Leberkäse zum Backen", brand: "Tann", category: "Wurst", store: "SPAR", price: 3.29, oldPrice: 4.99, unit: "500 g Aluschale", flyerPage: 7, tags: ["Leberkäse", "Wurst"] },
+            { id: 98, name: "Hausmacher Kantwurst geschnitten", brand: "Greisinger", category: "Wurst", store: "HOFER", price: 1.79, oldPrice: 2.69, unit: "150 g Packung", flyerPage: 9, tags: ["Kantwurst", "Salami", "Wurst", "Jause"] },
+            { id: 99, name: "Braunschweiger im Ring", brand: "Ich bin Österreich", category: "Wurst", store: "PENNY", price: 2.19, oldPrice: 3.29, unit: "300 g Stück", flyerPage: 8, tags: ["Braunschweiger", "Wurst", "Jause"] },
+            { id: 100, name: "Krakauer geschnitten", brand: "Wiesbauer", category: "Wurst", store: "BILLA", price: 1.69, oldPrice: 2.59, unit: "120 g Packung", flyerPage: 9, tags: ["Krakauer", "Wurst", "Jause"] },
+            { id: 101, name: "Knackwurst / Knacker 3 Stück", brand: "Radatz", category: "Wurst", store: "SPAR", price: 2.39, oldPrice: 3.49, unit: "300 g Packung", flyerPage: 8, tags: ["Knacker", "Knackwurst", "Wurst"] },
+            { id: 102, name: "Original Tiroler Speck g.g.A.", brand: "Handl Tyrol", category: "Wurst", store: "LIDL", price: 2.69, oldPrice: 3.99, unit: "150 g Packung", flyerPage: 10, tags: ["Speck", "Tiroler Speck", "Wurst", "Jause"] },
+            { id: 103, name: "Feine Kalbsstreichwurst", brand: "Stastnik", category: "Wurst", store: "HOFER", price: 1.19, oldPrice: 1.79, unit: "125 g Becher", flyerPage: 9, tags: ["Streichwurst", "Leberwurst", "Wurst"] },
+            { id: 104, name: "Waldviertler Selchroller / Geselchtes", brand: "Hofstädter", category: "Wurst", store: "BILLA", price: 5.99, oldPrice: 8.99, unit: "per kg", flyerPage: 7, tags: ["Geselchtes", "Selchfleisch", "Schinken", "Wurst"] },
+            { id: 105, name: "Steirische Verhackert Jause", brand: "Tann", category: "Wurst", store: "SPAR", price: 1.59, oldPrice: 2.39, unit: "150 g Becher", flyerPage: 8, tags: ["Verhackert", "Aufstrich", "Wurst", "Jause"] },
+
+            // KÄSE & MILCHPRODUKTE
+            { id: 106, name: "Vorarlberger Bergkäse 6 Monate gereift", brand: "Alma", category: "Käse & Milchprodukte", store: "BILLA", price: 2.79, oldPrice: 4.19, unit: "200 g Stück", flyerPage: 11, tags: ["Bergkäse", "Käse", "Vorarlberg", "Jause"] },
+            { id: 107, name: "Österreichischer Emmentaler Scheiben", brand: "Schärdinger", category: "Käse & Milchprodukte", store: "SPAR", price: 1.89, oldPrice: 2.89, unit: "200 g Packung", flyerPage: 10, tags: ["Emmentaler", "Käse", "Scheibenkäse"] },
+            { id: 108, name: "Gouda jung in Scheiben", brand: "Milfina", category: "Käse & Milchprodukte", store: "HOFER", price: 1.69, oldPrice: 2.49, unit: "250 g Packung", flyerPage: 11, tags: ["Gouda", "Käse", "Scheibenkäse"] },
+            { id: 109, name: "Edamer im Block mild", brand: "Milbona", category: "Käse & Milchprodukte", store: "LIDL", price: 2.29, oldPrice: 3.39, unit: "400 g Stück", flyerPage: 11, tags: ["Edamer", "Käse"] },
+            { id: 110, name: "Asmonte Hartkäse gerieben", brand: "Schärdinger", category: "Käse & Milchprodukte", store: "BILLA", price: 1.59, oldPrice: 2.39, unit: "100 g Beutel", flyerPage: 11, tags: ["Asmonte", "Parmesan", "Reibkäse", "Käse"] },
+            { id: 111, name: "Tiroler Graukäse g.U. mager", brand: "Zillertaler Heumilch", category: "Käse & Milchprodukte", store: "SPAR", price: 1.99, oldPrice: 2.99, unit: "200 g Packung", flyerPage: 10, tags: ["Graukäse", "Käse", "Tirol"] },
+            { id: 112, name: "Bio Heumilch Mozzarella", brand: "Zurück zum Ursprung", category: "Käse & Milchprodukte", store: "HOFER", price: 0.99, oldPrice: 1.49, unit: "125 g Beutel", flyerPage: 10, tags: ["Mozzarella", "Bio", "Käse"] },
+            { id: 113, name: "Alpen Camembert cremig", brand: "Bergader", category: "Käse & Milchprodukte", store: "PENNY", price: 1.49, oldPrice: 2.29, unit: "125 g Packung", flyerPage: 10, tags: ["Camembert", "Weichkäse", "Käse"] },
+            { id: 114, name: "Frischkäse Natur / Kräuter", brand: "Philadelphia", category: "Käse & Milchprodukte", store: "BILLA", price: 1.39, oldPrice: 2.19, unit: "175 g Becher", flyerPage: 12, tags: ["Frischkäse", "Aufstrich", "Käse"] },
+            { id: 115, name: "Frische Vollmilch 3,5% länger frisch", brand: "NÖM", category: "Käse & Milchprodukte", store: "BILLA", price: 1.09, oldPrice: 1.59, unit: "1 Liter Packung", flyerPage: 12, tags: ["Milch", "Vollmilch", "Milchprodukte"] },
+            { id: 116, name: "Bio Heumilch 3,6% Fett", brand: "SPAR Natur*pur", category: "Käse & Milchprodukte", store: "SPAR", price: 1.29, oldPrice: 1.79, unit: "1 Liter", flyerPage: 11, tags: ["Milch", "Heumilch", "Bio", "Milchprodukte"] },
+            { id: 117, name: "Österreichische Teebutter", brand: "Schärdinger", category: "Käse & Milchprodukte", store: "SPAR", price: 1.99, oldPrice: 3.19, unit: "250 g Stück", flyerPage: 11, tags: ["Butter", "Teebutter", "Milchprodukte"] },
+            { id: 118, name: "Bio Bergbauern Butter", brand: "Zurück zum Ursprung", category: "Käse & Milchprodukte", store: "HOFER", price: 2.09, oldPrice: 2.99, unit: "250 g Stück", flyerPage: 11, tags: ["Butter", "Bio", "Milchprodukte"] },
+            { id: 119, name: "Schlagobers 36% Fett", brand: "NÖM", category: "Käse & Milchprodukte", store: "PENNY", price: 1.19, oldPrice: 1.79, unit: "250 ml Becher", flyerPage: 10, tags: ["Schlagobers", "Obers", "Sahne", "Milchprodukte"] },
+            { id: 120, name: "Sauerrahm 15% Fett", brand: "Tirol Milch", category: "Käse & Milchprodukte", store: "LIDL", price: 0.79, oldPrice: 1.19, unit: "250 g Becher", flyerPage: 11, tags: ["Sauerrahm", "Rahm", "Milchprodukte"] },
+            { id: 121, name: "Speisetopfen 20% / Magertopfen", brand: "NÖM", category: "Käse & Milchprodukte", store: "BILLA", price: 0.99, oldPrice: 1.49, unit: "250 g Becher", flyerPage: 12, tags: ["Topfen", "Magertopfen", "Quark", "Milchprodukte"] },
+            { id: 122, name: "Naturjoghurt 3,6% cremig", brand: "SalzburgMilch", category: "Käse & Milchprodukte", store: "HOFER", price: 0.69, oldPrice: 1.09, unit: "500 g Becher", flyerPage: 11, tags: ["Joghurt", "Naturjoghurt", "Milchprodukte"] },
+            { id: 123, name: "Fruchtjoghurt Erdbeer / Marille", brand: "NÖM Fasten / Mix", category: "Käse & Milchprodukte", store: "SPAR", price: 0.59, oldPrice: 0.95, unit: "180 g Becher", flyerPage: 12, tags: ["Joghurt", "Fruchtjoghurt", "Milchprodukte"] },
+            { id: 124, name: "Creme Fraîche Classic", brand: "Milfina", category: "Käse & Milchprodukte", store: "HOFER", price: 0.89, oldPrice: 1.39, unit: "200 g Becher", flyerPage: 11, tags: ["Creme Fraiche", "Rahm", "Milchprodukte"] },
+
+            // FLEISCH
+            { id: 16, name: "Frisches Hühnerfilet AMA-Gütesiegel", brand: "Hofstädter", category: "Fleisch", store: "BILLA", price: 5.99, oldPrice: 9.49, unit: "per kg", flyerPage: 6, tags: ["Hühnerfilet", "Huhn", "Fleisch"] },
+            { id: 17, name: "Faschiertes gemischt Rind & Schwein", brand: "Tann", category: "Fleisch", store: "SPAR", price: 3.49, oldPrice: 5.29, unit: "500 g Packung", flyerPage: 7, tags: ["Faschiertes", "Fleisch"] },
+            { id: 18, name: "Schopfbraten ohne Knochen", brand: "FairHOF", category: "Fleisch", store: "HOFER", price: 5.49, oldPrice: 8.99, unit: "per kg", flyerPage: 8, tags: ["Schopfbraten", "Schwein", "Fleisch"] },
+            { id: 19, name: "Rindsgulaschfleisch gewürfelt", brand: "Ich bin Österreich", category: "Fleisch", store: "PENNY", price: 4.99, oldPrice: 7.49, unit: "500 g", flyerPage: 6, tags: ["Rindfleisch", "Gulasch", "Fleisch"] },
+            { id: 20, name: "Bio Hühnerkeulen", brand: "SPAR Natur*pur", category: "Fleisch", store: "SPAR", price: 4.79, oldPrice: 6.99, unit: "500 g Tasse", flyerPage: 9, tags: ["Hühnerkeulen", "Bio", "Fleisch"] },
+
+            // TIEFKÜHLPRODUKTE
+            { id: 21, name: "Ristorante Pizza Salame", brand: "Dr. Oetker", category: "Tiefkühlprodukte", store: "BILLA", price: 2.29, oldPrice: 3.99, unit: "320 g Packung", flyerPage: 12, tags: ["Pizza", "Tiefkühl", "Dr. Oetker"] },
+            { id: 22, name: "Original Fischstäbchen 15 Stück", brand: "Iglo", category: "Tiefkühlprodukte", store: "SPAR", price: 2.99, oldPrice: 4.99, unit: "450 g Packung", flyerPage: 11, tags: ["Fischstäbchen", "Fisch", "Iglo", "Tiefkühl"] },
+            { id: 23, name: "1-2-3 Frites Original Pommes", brand: "McCain", category: "Tiefkühlprodukte", store: "HOFER", price: 1.99, oldPrice: 3.29, unit: "750 g Beutel", flyerPage: 13, tags: ["Pommes", "Tiefkühl"] },
+            { id: 24, name: "Cremespinat Österreich", brand: "Iglo", category: "Tiefkühlprodukte", store: "LIDL", price: 1.49, oldPrice: 2.49, unit: "600 g Packung", flyerPage: 12, tags: ["Spinat", "Gemüse", "Iglo", "Tiefkühl"] },
+            { id: 25, name: "Cremissimo Bourbon Vanille Eis", brand: "Eskimo", category: "Tiefkühlprodukte", store: "PENNY", price: 2.49, oldPrice: 4.49, unit: "900 ml Becher", flyerPage: 14, tags: ["Eis", "Vanille", "Tiefkühl"] },
+            { id: 26, name: "Bio Beerenmischung tiefgekühlt", brand: "Zurück zum Ursprung", category: "Tiefkühlprodukte", store: "HOFER", price: 2.29, oldPrice: 3.19, unit: "300 g", flyerPage: 14, tags: ["Beeren", "Bio", "Tiefkühl", "Obst"] },
+
+            // KONSERVEN & PASTA
+            { id: 27, name: "Thunfisch in Sonnenblumenöl 3er Pack", brand: "Rio Mare", category: "Konserven", store: "BILLA", price: 3.79, oldPrice: 5.99, unit: "3 x 80 g", flyerPage: 15, tags: ["Thunfisch", "Fisch", "Konserven"] },
+            { id: 28, name: "Goldmais super sweet 3er Pack", brand: "Bonduelle", category: "Konserven", store: "SPAR", price: 2.49, oldPrice: 3.89, unit: "3 x 150 g", flyerPage: 14, tags: ["Mais", "Konserven", "Gemüse"] },
+            { id: 29, name: "Geschälte Tomaten Polpa", brand: "Mutti", category: "Konserven", store: "HOFER", price: 1.19, oldPrice: 1.89, unit: "400 g Dose", flyerPage: 15, tags: ["Tomaten", "Polpa", "Konserven"] },
+            { id: 30, name: "Gulaschsuppe herzhaft", brand: "Inzersdorfer", category: "Konserven", store: "PENNY", price: 1.79, oldPrice: 2.79, unit: "400 g Dose", flyerPage: 11, tags: ["Gulasch", "Suppe", "Konserven"] },
+            { id: 31, name: "Kidneybohnen rot", brand: "Freshona", category: "Konserven", store: "LIDL", price: 0.69, oldPrice: 1.09, unit: "400 g Dose", flyerPage: 15, tags: ["Bohnen", "Konserven"] },
+            { id: 125, name: "Spaghetti No. 5 / Penne Rigate", brand: "Barilla", category: "Konserven", store: "BILLA", price: 1.19, oldPrice: 1.99, unit: "500 g Packung", flyerPage: 13, tags: ["Pasta", "Nudeln", "Spaghetti", "Penne"] },
+            { id: 126, name: "Goldmarke Hörnchen / Spiralen", brand: "Recheis", category: "Konserven", store: "SPAR", price: 1.39, oldPrice: 2.29, unit: "500 g Packung", flyerPage: 13, tags: ["Pasta", "Nudeln", "Hörnchen", "Spiralen"] },
+            { id: 127, name: "Fusilli Hartweizen Pasta", brand: "Combino", category: "Konserven", store: "LIDL", price: 0.89, oldPrice: 1.39, unit: "500 g Packung", flyerPage: 14, tags: ["Pasta", "Nudeln", "Fusilli"] },
+            { id: 128, name: "Tagliatelle Bandnudeln", brand: "Cucina Nobile", category: "Konserven", store: "HOFER", price: 1.09, oldPrice: 1.69, unit: "500 g Packung", flyerPage: 14, tags: ["Pasta", "Nudeln", "Tagliatelle"] },
+
+            // TIER NAHRUNG
+            { id: 32, name: "Katzenfutter Ragout Multipack 12x85g", brand: "Whiskas", category: "Tier Nahrung", store: "BILLA", price: 3.99, oldPrice: 6.49, unit: "12 x 85 g", flyerPage: 18, tags: ["Katzenfutter", "Katze", "Tier Nahrung"] },
+            { id: 33, name: "Gourmet Gold Feine Pastete", brand: "Purina", category: "Tier Nahrung", store: "SPAR", price: 0.55, oldPrice: 0.89, unit: "85 g Dose", flyerPage: 17, tags: ["Katzenfutter", "Gourmet", "Tier Nahrung"] },
+            { id: 34, name: "Hundetrockenfutter Complete", brand: "Pedigree", category: "Tier Nahrung", store: "HOFER", price: 4.99, oldPrice: 7.99, unit: "2,6 kg Sack", flyerPage: 18, tags: ["Hundefutter", "Hund", "Tier Nahrung"] },
+            { id: 35, name: "Knuspertaschen Katzen-Snacks", brand: "Dreamies", category: "Tier Nahrung", store: "MÜLLER", price: 1.29, oldPrice: 1.99, unit: "60 g Beutel", flyerPage: 9, tags: ["Katzenfutter", "Snacks", "Tier Nahrung"] },
+            { id: 36, name: "Hundenassfutter Classic", brand: "Cesar", category: "Tier Nahrung", store: "LIDL", price: 0.79, oldPrice: 1.19, unit: "150 g Schale", flyerPage: 17, tags: ["Hundefutter", "Tier Nahrung"] },
+
+            // WASCHMITTEL
+            { id: 37, name: "Universal Gel Vollwaschmittel 70 WG", brand: "Persil", category: "Waschmittel", store: "BILLA", price: 13.99, oldPrice: 22.99, unit: "70 Waschgänge", flyerPage: 20, tags: ["Persil", "Waschmittel", "Wäsche"] },
+            { id: 38, name: "Color Waschmittel Pulver 65 WG", brand: "Ariel", category: "Waschmittel", store: "SPAR", price: 12.99, oldPrice: 21.49, unit: "65 Waschgänge", flyerPage: 19, tags: ["Ariel", "Waschmittel", "Color"] },
+            { id: 39, name: "Weichspüler Aprilfrisch 68 WG", brand: "Lenor", category: "Waschmittel", store: "MÜLLER", price: 2.79, oldPrice: 4.49, unit: "1,7 Liter", flyerPage: 6, tags: ["Weichspüler", "Lenor", "Waschmittel"] },
+            { id: 40, name: "Feinwaschmittel Wolle & Seide", brand: "Fewa", category: "Waschmittel", store: "HOFER", price: 4.49, oldPrice: 6.99, unit: "27 Waschgänge", flyerPage: 19, tags: ["Fewa", "Waschmittel"] },
+            { id: 41, name: "Color Waschmittel Gel", brand: "Tandil", category: "Waschmittel", store: "HOFER", price: 4.99, oldPrice: 6.49, unit: "40 Waschgänge", flyerPage: 20, tags: ["Waschmittel", "Tandil"] },
+
+            // KOSMETIKA
+            { id: 42, name: "Creme Soft Pflegedusche", brand: "Nivea", category: "Kosmetika", store: "MÜLLER", price: 1.79, oldPrice: 2.99, unit: "250 ml Flasche", flyerPage: 2, tags: ["Nivea", "Duschgel", "Kosmetika"] },
+            { id: 43, name: "Repair & Care Shampoo", brand: "Pantene Pro-V", category: "Kosmetika", store: "BILLA", price: 2.49, oldPrice: 3.99, unit: "300 ml", flyerPage: 21, tags: ["Shampoo", "Haare", "Kosmetika"] },
+            { id: 44, name: "Zahnpasta Complete Extra Frisch", brand: "Odol-med3", category: "Kosmetika", store: "SPAR", price: 1.49, oldPrice: 2.39, unit: "75 ml Tube", flyerPage: 20, tags: ["Zahnpasta", "Kosmetika"] },
+            { id: 45, name: "Deo Spray Black & White Invisible", brand: "Nivea", category: "Kosmetika", store: "PENNY", price: 2.19, oldPrice: 3.49, unit: "150 ml", flyerPage: 16, tags: ["Deo", "Nivea", "Kosmetika"] },
+            { id: 46, name: "Feuchtigkeitscreme Soft Tiegel", brand: "Nivea", category: "Kosmetika", store: "LIDL", price: 2.29, oldPrice: 3.69, unit: "200 ml Tiegel", flyerPage: 18, tags: ["Creme", "Nivea", "Kosmetika"] },
+
+            // KAFFEE & GETRÄNKE
+            { id: 47, name: "Prodomo Filterkaffee gemahlen", brand: "Dallmayr", category: "Kaffee & Getränke", store: "BILLA", price: 4.99, oldPrice: 7.99, unit: "500 g Packung", flyerPage: 10, tags: ["Kaffee", "Filterkaffee", "Dallmayr"] },
+            { id: 48, name: "Krönung Kaffee klassisch", brand: "Jacobs", category: "Kaffee & Getränke", store: "SPAR", price: 5.49, oldPrice: 8.49, unit: "500 g Packung", flyerPage: 11, tags: ["Kaffee", "Jacobs", "Filterkaffee"] },
+            { id: 49, name: "Barista Caffè Crema ganze Bohnen", brand: "Tchibo", category: "Kaffee & Getränke", store: "HOFER", price: 10.99, oldPrice: 15.99, unit: "1 kg Packung", flyerPage: 12, tags: ["Kaffee", "Kaffeebohnen", "Bohnen", "Tchibo", "Crema"] },
+            { id: 50, name: "Präsident Kaffee ganze Bohnen", brand: "Julius Meinl", category: "Kaffee & Getränke", store: "PENNY", price: 6.49, oldPrice: 9.99, unit: "500 g Packung", flyerPage: 9, tags: ["Kaffee", "Meinl", "Bohnen", "Kaffeebohnen"] },
+            { id: 51, name: "Qualità Rossa Espresso gemahlen", brand: "Lavazza", category: "Kaffee & Getränke", store: "LIDL", price: 3.79, oldPrice: 5.49, unit: "250 g Packung", flyerPage: 10, tags: ["Kaffee", "Espresso", "Lavazza"] }
+        ];
+
+        const DEFAULT_TAGS = [
+            "Käse", "Wurst", "Obst", "Gemüse", "Erdäpfel", "Pasta"
+        ];
+
+        const STORAGE_KEY_TAGS = "richie_spart_available_tags_v7";
+        const STORAGE_KEY_SELECTED = "richie_spart_selected_tags_v2";
+        const STORAGE_KEY_EXTREM = "richie_spart_extrem_active_v1";
+        const STORAGE_KEY_CACHED_DB = "richie_spart_cached_live_db_v1";
+        const WINDOW_NAME_PREFIX = "RICHIE_SPART_SESSION::";
+
+        // ==========================================
+        // 3. LIVE-DATEN FETCHER (LÄDT AKTUELLE ANGEBOTE)
+        // ==========================================
+        async function fetchLiveDeals(isManual = false) {
+            const syncText = document.getElementById("live-sync-text");
+            const syncDot = document.getElementById("live-sync-dot");
+            const spinIcon = document.getElementById("sync-spin-icon");
+            const footerInfo = document.getElementById("footer-sync-info");
+
+            if (spinIcon) spinIcon.classList.add("animate-spin");
+
+            // Zuerst lokal gecachte Live-Daten prüfen
+            try {
+                const cachedRaw = localStorage.getItem(STORAGE_KEY_CACHED_DB);
+                if (cachedRaw) {
+                    const cached = JSON.parse(cachedRaw);
+                    if (Array.isArray(cached.products) && cached.products.length > 0) {
+                        PRODUCT_DATABASE = cached.products;
+                        if (syncText && cached.updatedAt) {
+                            syncText.textContent = `Live: ${cached.updatedAt}`;
+                        }
+                    }
+                }
+            } catch (e) {}
+
+            // Anschließend aktuelle angebote.json abrufen (mit Cache-Buster)
+            try {
+                const separator = LIVE_FEED_URL.includes("?") ? "&" : "?";
+                const response = await fetch(`${LIVE_FEED_URL}${separator}t=${Date.now()}`, {
+                    cache: "no-store"
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    const products = Array.isArray(data) ? data : data.products;
+                    if (Array.isArray(products) && products.length > 0) {
+                        PRODUCT_DATABASE = products;
+                        const updatedLabel = data.updatedAt || new Date().toLocaleDateString("de-AT");
+
+                        try {
+                            localStorage.setItem(STORAGE_KEY_CACHED_DB, JSON.stringify({
+                                updatedAt: updatedLabel,
+                                products: products
+                            }));
+                        } catch (e) {}
+
+                        if (syncText) syncText.textContent = `Live: ${updatedLabel}`;
+                        if (syncDot) syncDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                        if (footerInfo) footerInfo.textContent = `Live-Daten synchronisiert (${updatedLabel}) • ${products.length} Angebote geladen.`;
+
+                        applyFilters();
+                        if (isManual) showToast("Aktuelle Flugblatt-Preise erfolgreich geladen!", "success");
+                    }
+                } else if (isManual) {
+                    showToast("Offline-Datenbank aktiv (kein externer Feed erreichbar).", "info");
+                }
+            } catch (err) {
+                if (isManual) {
+                    showToast("Offline-Datenbank aktiv (lokale Preise geladen).", "info");
+                }
+            } finally {
+                if (spinIcon) {
+                    setTimeout(() => spinIcon.classList.remove("animate-spin"), 400);
+                }
+            }
+        }
+
+        function manualRefreshLiveData() {
+            fetchLiveDeals(true);
+        }
+
+        // ==========================================
+        // 4. ZUSTAND & SITZUNGSSPEICHER
+        // ==========================================
+        let availableTags = [...DEFAULT_TAGS];
+        let selectedTags = new Set();
+        let extremDealsActive = false;
+        let watchlist = [];
+
+        function readSessionPayload() {
+            try {
+                const rawSession = sessionStorage.getItem(STORAGE_KEY_TAGS);
+                const rawSelected = sessionStorage.getItem(STORAGE_KEY_SELECTED);
+                const rawExtrem = sessionStorage.getItem(STORAGE_KEY_EXTREM);
+                if (rawSession || rawSelected || rawExtrem) {
+                    return {
+                        tags: rawSession ? JSON.parse(rawSession) : null,
+                        selected: rawSelected ? JSON.parse(rawSelected) : null,
+                        extrem: rawExtrem ? JSON.parse(rawExtrem) : null
+                    };
+                }
+            } catch (e) {}
+
+            try {
+                if (typeof window.name === "string" && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+                    return JSON.parse(window.name.slice(WINDOW_NAME_PREFIX.length));
+                }
+            } catch (e) {}
+
+            return null;
+        }
+
+        function saveStateToSession() {
+            const payload = {
+                tags: availableTags,
+                selected: Array.from(selectedTags),
+                extrem: extremDealsActive
+            };
+            try {
+                sessionStorage.setItem(STORAGE_KEY_TAGS, JSON.stringify(payload.tags));
+                sessionStorage.setItem(STORAGE_KEY_SELECTED, JSON.stringify(payload.selected));
+                sessionStorage.setItem(STORAGE_KEY_EXTREM, JSON.stringify(payload.extrem));
+            } catch (e) {}
+            try {
+                window.name = WINDOW_NAME_PREFIX + JSON.stringify(payload);
+            } catch (e) {}
+        }
+
+        function loadStateFromSession() {
+            const saved = readSessionPayload();
+            if (saved) {
+                if (Array.isArray(saved.tags) && saved.tags.length > 0) {
+                    availableTags = saved.tags;
+                }
+                if (Array.isArray(saved.selected)) {
+                    selectedTags = new Set(saved.selected.filter(t => availableTags.includes(t)));
+                }
+                if (typeof saved.extrem === "boolean") {
+                    extremDealsActive = saved.extrem;
+                }
+            }
+        }
+
+        // ==========================================
+        // 5. SUCH-TAGS RENDERN & STEUERN
+        // ==========================================
+        function renderTags() {
+            const container = document.getElementById("tags-container");
+            const resetBtn = document.getElementById("reset-selection-btn");
+            if (!container) return;
+
+            if (resetBtn) {
+                resetBtn.classList.toggle("hidden", selectedTags.size === 0);
+            }
+
+            container.innerHTML = "";
+            availableTags.forEach(tag => {
+                const isSelected = selectedTags.has(tag);
+                const wrapper = document.createElement("div");
+                wrapper.className = isSelected
+                    ? "inline-flex items-center rounded-full bg-brand-600 text-white border border-brand-400 shadow-md shadow-brand-500/20 transition select-none"
+                    : "inline-flex items-center rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition select-none";
+
+                const selectBtn = document.createElement("button");
+                selectBtn.type = "button";
+                selectBtn.className = "pl-3.5 pr-2 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer touch-manipulation";
+                selectBtn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+                selectBtn.innerHTML = isSelected
+                    ? `<i class="fa-solid fa-check text-[11px]"></i><span>#${escapeHtml(tag)}</span>`
+                    : `<span class="text-brand-400">#</span><span>${escapeHtml(tag)}</span>`;
+                selectBtn.addEventListener("click", () => toggleTagSelection(tag));
+
+                const removeBtn = document.createElement("button");
+                removeBtn.type = "button";
+                removeBtn.title = `Tag "${tag}" entfernen`;
+                removeBtn.setAttribute("aria-label", `Tag ${tag} entfernen`);
+                removeBtn.className = isSelected
+                    ? "pr-2.5 pl-1 py-2 text-emerald-100 hover:text-white cursor-pointer touch-manipulation"
+                    : "pr-2.5 pl-1 py-2 text-slate-400 hover:text-rose-400 cursor-pointer touch-manipulation";
+                removeBtn.innerHTML = `<i class="fa-solid fa-xmark text-xs"></i>`;
+                removeBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    removeTag(tag);
+                });
+
+                wrapper.appendChild(selectBtn);
+                wrapper.appendChild(removeBtn);
+                container.appendChild(wrapper);
+            });
+        }
+
+        function toggleTagSelection(tag) {
+            if (selectedTags.has(tag)) {
+                selectedTags.delete(tag);
+            } else {
+                selectedTags.add(tag);
+            }
+            saveStateToSession();
+            renderTags();
+            applyFilters();
+        }
+
+        function addNewTagFromInput() {
+            const input = document.getElementById("new-tag-input");
+            if (!input) return;
+            const cleaned = input.value.replace(/^#+/, "").trim();
+            if (!cleaned) {
+                showToast("Bitte einen Such-Tag eingeben.", "info");
+                return;
+            }
+
+            const existing = availableTags.find(t => t.toLowerCase() === cleaned.toLowerCase());
+            if (existing) {
+                selectedTags.add(existing);
+                showToast(`Tag #${existing} aktiviert.`, "success");
+            } else {
+                availableTags.push(cleaned);
+                selectedTags.add(cleaned);
+                showToast(`Tag #${cleaned} hinzugefügt & aktiviert.`, "success");
+            }
+
+            input.value = "";
+            saveStateToSession();
+            renderTags();
+            applyFilters();
+        }
+
+        function removeTag(tag) {
+            availableTags = availableTags.filter(t => t !== tag);
+            selectedTags.delete(tag);
+            saveStateToSession();
+            renderTags();
+            applyFilters();
+            showToast(`Tag #${tag} entfernt.`, "info");
+        }
+
+        function clearSelectedTags() {
+            selectedTags.clear();
+            saveStateToSession();
+            renderTags();
+            applyFilters();
+        }
+
+        function resetTagsToDefault() {
+            availableTags = [...DEFAULT_TAGS];
+            selectedTags.clear();
+            saveStateToSession();
+            renderTags();
+            applyFilters();
+            showToast("Standard-Tags wiederhergestellt.", "success");
+        }
+
+        // ==========================================
+        // 6. EXTREM-PREIS & WOCHENEND-AKTIONEN
+        // ==========================================
+        function getDiscountPercent(product) {
+            if (!product.oldPrice || product.oldPrice <= product.price) return 0;
+            return Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+        }
+
+        function isExtremOrWeekendDeal(product) {
+            return getDiscountPercent(product) >= 38;
+        }
+
+        function getDealTypeLabel(product) {
+            const discount = getDiscountPercent(product);
+            if (discount >= 42) return "EXTREM-PREIS";
+            return "WOCHENEND-AKTION";
+        }
+
+        function updateExtremToggleUI() {
+            const btn = document.getElementById("extrem-toggle-btn");
+            const dot = document.getElementById("extrem-toggle-dot");
+            const label = document.getElementById("extrem-toggle-label");
+            const pill = document.getElementById("extrem-toggle-pill");
+            const knob = document.getElementById("extrem-toggle-knob");
+            const section = document.getElementById("extrem-deals-section");
+
+            if (!btn) return;
+            btn.setAttribute("aria-checked", extremDealsActive ? "true" : "false");
+
+            if (extremDealsActive) {
+                btn.className = "self-start sm:self-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-rose-950/90 text-rose-200 border-rose-700 hover:bg-rose-900/80";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-rose-400 animate-pulse transition-colors";
+                label.textContent = "Aktiv";
+                pill.className = "w-9 h-5 rounded-full bg-rose-600 relative transition-colors inline-flex items-center p-0.5";
+                knob.className = "w-4 h-4 rounded-full bg-white shadow-sm transform transition-transform translate-x-4";
+                if (section) section.classList.remove("hidden");
+            } else {
+                btn.className = "self-start sm:self-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700/80";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-slate-500 transition-colors";
+                label.textContent = "Inaktiv";
+                pill.className = "w-9 h-5 rounded-full bg-slate-700 relative transition-colors inline-flex items-center p-0.5";
+                knob.className = "w-4 h-4 rounded-full bg-slate-200 shadow-sm transform transition-transform translate-x-0";
+                if (section) section.classList.add("hidden");
+            }
+        }
+
+        function toggleExtremDeals() {
+            extremDealsActive = !extremDealsActive;
+            saveStateToSession();
+            updateExtremToggleUI();
+            applyFilters();
+        }
+
+        // ==========================================
+        // 7. FILTERLOGIK & ERGEBNIS-DARSTELLUNG
+        // ==========================================
+        function matchesTag(product, tag) {
+            const needle = tag.toLowerCase().trim();
+            if (!needle) return true;
+            const haystack = [
+                product.name,
+                product.brand,
+                product.category,
+                product.store,
+                ...(product.tags || [])
+            ].join(" ").toLowerCase();
+            return haystack.includes(needle);
+        }
+
+        function applyFilters() {
+            const activeTags = Array.from(selectedTags);
+
+            let filtered = PRODUCT_DATABASE.filter(product => {
+                if (extremDealsActive && !isExtremOrWeekendDeal(product)) {
+                    return false;
+                }
+                if (activeTags.length > 0) {
+                    return activeTags.some(tag => matchesTag(product, tag));
+                }
+                return true;
+            });
+
+            filtered.sort((a, b) => a.price - b.price);
+
+            // Extrem-Sektion befüllen, falls aktiv
+            if (extremDealsActive) {
+                const extremContainer = document.getElementById("extrem-deals-container");
+                const extremBadge = document.getElementById("extrem-count-badge");
+                const extremSorted = [...filtered].sort((a, b) => getDiscountPercent(b) - getDiscountPercent(a));
+                if (extremBadge) extremBadge.textContent = `${extremSorted.length} Aktionen`;
+                if (extremContainer) {
+                    extremContainer.innerHTML = extremSorted.map(p => createStandardCard(p, true)).join("");
+                }
+            }
+
+            // Badges & Untertitel aktualisieren
+            const countBadge = document.getElementById("result-count-badge");
+            const subtitle = document.getElementById("top5-subtitle");
+            if (countBadge) countBadge.textContent = `${filtered.length} Treffer gefunden`;
+            if (subtitle) {
+                if (activeTags.length > 0) {
+                    subtitle.textContent = `Aktive Such-Tags: ${activeTags.map(t => "#" + t).join(", ")}`;
+                } else if (extremDealsActive) {
+                    subtitle.textContent = "Die 5 günstigsten Extrem-Preis & Wochenend-Angebote";
+                } else {
+                    subtitle.textContent = "Die 5 günstigsten Flugblatt-Treffer über alle Kategorien";
+                }
+            }
+
+            const top5Container = document.getElementById("top5-container");
+            const allContainer = document.getElementById("all-results-container");
+            const emptyState = document.getElementById("empty-state");
+            const top5Section = document.getElementById("top5-section");
+
+            if (filtered.length === 0) {
+                if (top5Container) top5Container.innerHTML = "";
+                if (allContainer) allContainer.innerHTML = "";
+                if (top5Section) top5Section.classList.add("hidden");
+                if (emptyState) emptyState.classList.remove("hidden");
+                return;
+            }
+
+            if (top5Section) top5Section.classList.remove("hidden");
+            if (emptyState) emptyState.classList.add("hidden");
+
+            const top5 = filtered.slice(0, 5);
+            const rest = filtered.slice(5);
+
+            if (top5Container) {
+                top5Container.innerHTML = top5.map((p, idx) => createTop5Card(p, idx + 1)).join("");
+            }
+            if (allContainer) {
+                allContainer.innerHTML = rest.map(p => createStandardCard(p, false)).join("");
+            }
+        }
+
+        function createTop5Card(product, rank) {
+            const store = SUPERMARKETS[product.store] || { badgeBg: "bg-slate-800 text-slate-200 border-slate-700", flyerUrl: "#" };
+            const discount = getDiscountPercent(product);
+            const isExtrem = isExtremOrWeekendDeal(product);
+            const rankStyles = [
+                "from-amber-500/20 via-slate-900 to-slate-900 border-amber-500/70",
+                "from-slate-400/15 via-slate-900 to-slate-900 border-slate-500/70",
+                "from-orange-600/15 via-slate-900 to-slate-900 border-orange-600/60",
+                "from-emerald-500/10 via-slate-900 to-slate-900 border-slate-700",
+                "from-emerald-500/10 via-slate-900 to-slate-900 border-slate-700"
+            ];
+            const rankBadgeColors = [
+                "bg-amber-400 text-slate-950",
+                "bg-slate-300 text-slate-950",
+                "bg-orange-400 text-slate-950",
+                "bg-slate-700 text-slate-100",
+                "bg-slate-700 text-slate-100"
+            ];
+
+            return `
+                <article class="bg-gradient-to-b ${rankStyles[rank - 1]} rounded-2xl border p-4 flex flex-col justify-between shadow-lg shadow-black/25 hover:border-brand-400 transition">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold ${rankBadgeColors[rank - 1]}">
+                                #${rank}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold border ${store.badgeBg}">
+                                ${escapeHtml(product.store)}
+                            </span>
+                        </div>
+
+                        ${isExtrem ? `<span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold bg-rose-600/90 text-white">${getDealTypeLabel(product)}</span>` : ""}
+
+                        <div>
+                            <p class="text-[11px] font-medium text-slate-400">${escapeHtml(product.brand)} • ${escapeHtml(product.category)}</p>
+                            <h3 class="text-sm font-bold text-white leading-snug line-clamp-2 mt-0.5">${escapeHtml(product.name)}</h3>
+                            <p class="text-xs text-slate-400 mt-1">${escapeHtml(product.unit)}</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 mt-3 border-t border-slate-800/80 space-y-2.5">
+                        <div class="flex items-baseline justify-between">
+                            <div>
+                                <span class="text-xl font-extrabold text-brand-400">€ ${formatPrice(product.price)}</span>
+                                ${product.oldPrice ? `<span class="text-xs text-slate-500 line-through ml-1.5">€ ${formatPrice(product.oldPrice)}</span>` : ""}
+                            </div>
+                            ${discount > 0 ? `<span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-800">-${discount}%</span>` : ""}
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="addToWatchlist(${product.id})" class="flex-1 py-2 px-2.5 bg-slate-800 hover:bg-brand-600 text-slate-100 hover:text-white rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Merkliste
+                            </button>
+                            <a href="${store.flyerUrl}" target="_blank" rel="noopener noreferrer" title="Im ${product.store} Flugblatt (S. ${product.flyerPage}) ansehen" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function createStandardCard(product, highlightExtrem) {
+            const store = SUPERMARKETS[product.store] || { badgeBg: "bg-slate-800 text-slate-200 border-slate-700", flyerUrl: "#" };
+            const discount = getDiscountPercent(product);
+            const isExtrem = isExtremOrWeekendDeal(product);
+
+            return `
+                <article class="bg-slate-900 rounded-2xl border ${highlightExtrem ? "border-rose-800/70" : "border-slate-800"} p-4 flex flex-col justify-between shadow-md shadow-black/20 hover:border-slate-700 transition">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold border ${store.badgeBg}">
+                                ${escapeHtml(product.store)}
+                            </span>
+                            ${discount > 0 ? `<span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${isExtrem ? "bg-rose-950 text-rose-300 border border-rose-800" : "bg-emerald-950 text-emerald-300 border border-emerald-800"}">-${discount}%</span>` : ""}
+                        </div>
+
+                        ${isExtrem ? `<span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold bg-rose-600/90 text-white">${getDealTypeLabel(product)}</span>` : ""}
+
+                        <div>
+                            <p class="text-[11px] text-slate-400">${escapeHtml(product.brand)} • ${escapeHtml(product.category)}</p>
+                            <h4 class="text-sm font-bold text-slate-100 leading-snug mt-0.5">${escapeHtml(product.name)}</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(product.unit)} • Flugblatt S. ${product.flyerPage}</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 mt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-lg font-extrabold text-brand-400">€ ${formatPrice(product.price)}</span>
+                            ${product.oldPrice ? `<span class="text-xs text-slate-500 line-through block">statt € ${formatPrice(product.oldPrice)}</span>` : ""}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="addToWatchlist(${product.id})" class="px-3 py-2 bg-slate-800 hover:bg-brand-600 text-slate-100 hover:text-white rounded-xl text-xs font-semibold transition flex items-center gap-1">
+                                <i class="fa-solid fa-plus"></i> Merken
+                            </button>
+                            <a href="${store.flyerUrl}" target="_blank" rel="noopener noreferrer" title="Flugblatt öffnen" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-book-open"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // ==========================================
+        // 8. FLUGBLATT-LINKS & MERKLISTE
+        // ==========================================
+        function renderFlyerLinks() {
+            const container = document.getElementById("flyer-links-container");
+            if (!container) return;
+
+            container.innerHTML = Object.values(SUPERMARKETS).map(market => `
+                <a href="${market.flyerUrl}" target="_blank" rel="noopener noreferrer"
+                   class="bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-xl p-3 flex items-center justify-between transition group">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${market.color}">
+                            <i class="fa-solid ${market.icon}"></i>
+                        </span>
+                        <div class="truncate">
+                            <span class="text-xs font-bold text-slate-200 block truncate">${market.name}</span>
+                            <span class="text-[10px] text-slate-500 block">bis ${market.validUntil}</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-brand-400 transition"></i>
+                </a>
+            `).join("");
+        }
+
+        function addToWatchlist(productId) {
+            const product = PRODUCT_DATABASE.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = watchlist.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                watchlist.push({ ...product, qty: 1 });
+            }
+            updateWatchlistUI();
+            showToast(`"${product.name}" auf die Merkliste gesetzt.`, "success");
+        }
+
+        function removeFromWatchlist(productId) {
+            watchlist = watchlist.filter(item => item.id !== productId);
+            updateWatchlistUI();
+        }
+
+        function clearWatchlist() {
+            watchlist = [];
+            updateWatchlistUI();
+        }
+
+        function updateWatchlistUI() {
+            const badge = document.getElementById("watchlist-badge");
+            const itemsContainer = document.getElementById("watchlist-items");
+            const totalEl = document.getElementById("watchlist-total");
+
+            const totalCount = watchlist.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = watchlist.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            if (badge) badge.textContent = totalCount;
+            if (totalEl) totalEl.textContent = `€ ${formatPrice(totalPrice)}`;
+
+            if (!itemsContainer) return;
+            if (watchlist.length === 0) {
+                itemsContainer.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Deine Einkaufs-Merkliste ist noch leer.</p>`;
+                return;
+            }
+
+            itemsContainer.innerHTML = watchlist.map(item => `
+                <div class="flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold text-brand-400">${escapeHtml(item.store)}</span>
+                        <p class="text-sm font-semibold text-slate-100 truncate">${escapeHtml(item.name)}</p>
+                        <p class="text-xs text-slate-400">${item.qty} × € ${formatPrice(item.price)}</p>
+                    </div>
+                    <button type="button" onclick="removeFromWatchlist(${item.id})" class="p-2 text-slate-400 hover:text-rose-400 transition" title="Entfernen">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function toggleShoppingListModal() {
+            const modal = document.getElementById("watchlist-modal");
+            if (modal) modal.classList.toggle("hidden");
+        }
+
+        // ==========================================
+        // 9. HILFSFUNKTIONEN & START
+        // ==========================================
+        function formatPrice(val) {
+            return Number(val).toFixed(2).replace(".", ",");
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+
+            const toast = document.createElement("div");
+            const colorClass = type === "success"
+                ? "bg-emerald-950/95 text-emerald-200 border-emerald-700"
+                : "bg-slate-800/95 text-slate-100 border-slate-700";
+
+            toast.className = `px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl flex items-center gap-2 transition-opacity duration-300 ${colorClass}`;
+            toast.innerHTML = `<i class="fa-solid ${type === "success" ? "fa-circle-check text-emerald-400" : "fa-circle-info text-brand-400"}"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0");
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        function initApp() {
+            loadStateFromSession();
+            renderTags();
+            updateExtremToggleUI();
+            renderFlyerLinks();
+            updateWatchlistUI();
+            applyFilters();
+            fetchLiveDeals(false);
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
