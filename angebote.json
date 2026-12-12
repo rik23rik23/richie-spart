@@ -1,5 +1,137 @@
 {
-  "updatedAt": "12.12.2026 08:53",
-  "count": 0,
-  "products": []
+  "updatedAt": "12.12.2026 09:15",
+  "count": 8,
+  "products": [
+    {
+      "id": 1001,
+      "name": "Bergbaron Käse geschnitten",
+      "brand": "Schärdinger",
+      "category": "Käse & Milchprodukte",
+      "store": "BILLA",
+      "price": 2.49,
+      "oldPrice": 3.99,
+      "unit": "250 g Packung",
+      "flyerPage": 3,
+      "tags": [
+        "Käse & Milchprodukte",
+        "Bergbaron",
+        "Käse",
+        "Schärdinger"
+      ]
+    },
+    {
+      "id": 1002,
+      "name": "Barilla Spaghetti Nr. 5",
+      "brand": "Barilla",
+      "category": "Konserven",
+      "store": "SPAR",
+      "price": 1.19,
+      "oldPrice": 1.99,
+      "unit": "500 g Packung",
+      "flyerPage": 5,
+      "tags": [
+        "Konserven",
+        "Pasta",
+        "Spaghetti",
+        "Barilla"
+      ]
+    },
+    {
+      "id": 1003,
+      "name": "Österreichische Erdäpfel festkochend",
+      "brand": "Zurück zum Ursprung",
+      "category": "Gemüse",
+      "store": "HOFER",
+      "price": 1.49,
+      "oldPrice": 2.49,
+      "unit": "2 kg Sack",
+      "flyerPage": 2,
+      "tags": [
+        "Gemüse",
+        "Erdäpfel",
+        "Kartoffel"
+      ]
+    },
+    {
+      "id": 1004,
+      "name": "Extrawurst geschnitten",
+      "brand": "Tann",
+      "category": "Wurst",
+      "store": "SPAR",
+      "price": 1.39,
+      "oldPrice": 2.19,
+      "unit": "200 g Packung",
+      "flyerPage": 4,
+      "tags": [
+        "Wurst",
+        "Extrawurst",
+        "Tann"
+      ]
+    },
+    {
+      "id": 1005,
+      "name": "Gala Äpfel Klasse I",
+      "brand": "Da komm ich her!",
+      "category": "Obst",
+      "store": "BILLA",
+      "price": 1.79,
+      "oldPrice": 2.79,
+      "unit": "1,5 kg Packung",
+      "flyerPage": 1,
+      "tags": [
+        "Obst",
+        "Apfel",
+        "Äpfel"
+      ]
+    },
+    {
+      "id": 1006,
+      "name": "Teebutter Österreichisch",
+      "brand": "Milfina",
+      "category": "Käse & Milchprodukte",
+      "store": "HOFER",
+      "price": 1.89,
+      "oldPrice": 2.69,
+      "unit": "250 g Stück",
+      "flyerPage": 6,
+      "tags": [
+        "Käse & Milchprodukte",
+        "Butter",
+        "Teebutter"
+      ]
+    },
+    {
+      "id": 1007,
+      "name": "Rispentomaten aromatisch",
+      "brand": "Marktfrisch",
+      "category": "Gemüse",
+      "store": "LIDL",
+      "price": 1.49,
+      "oldPrice": 2.29,
+      "unit": "500 g Packung",
+      "flyerPage": 2,
+      "tags": [
+        "Gemüse",
+        "Tomate",
+        "Rispentomaten"
+      ]
+    },
+    {
+      "id": 1008,
+      "name": "Recheis Goldmarke Hörnchen",
+      "brand": "Recheis",
+      "category": "Konserven",
+      "store": "PENNY",
+      "price": 1.29,
+      "oldPrice": 2.19,
+      "unit": "500 g Packung",
+      "flyerPage": 7,
+      "tags": [
+        "Konserven",
+        "Pasta",
+        "Hörnchen",
+        "Recheis"
+      ]
+    }
+  ]
 }
