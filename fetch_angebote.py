@@ -17,17 +17,18 @@ HEADERS = {
 }
 
 CATEGORY_RULES = {
-    "Obst": ["apfel", "äpfel", "banane", "clementine", "mandarine", "birne", "erdbeere", "himbeere", "marille", "zwetschke", "kirsche", "traube", "orange", "zitrone", "kiwi", "avocado", "melone"],
-    "Gemüse": ["tomate", "erdäpfel", "kartoffel", "karotte", "paprika", "zwiebel", "chinakohl", "salat", "gurke", "brokkoli", "zucchini", "melanzani", "champignon", "lauch", "knoblauch", "sellerie", "kohlrabi", "karfiol", "kraut", "fisolen", "kürbis", "spargel", "radieschen", "spinat", "rucola"],
-    "Wurst": ["wurst", "extrawurst", "frankfurter", "salami", "käsekrainer", "schinken", "neuburger", "leberkäse", "kantwurst", "braunschweiger", "krakauer", "knacker", "speck", "streichwurst", "geselcht"],
-    "Käse & Milchprodukte": ["käse", "bergkäse", "emmentaler", "gouda", "edamer", "mozzarella", "camembert", "frischkäse", "milch", "vollmilch", "butter", "teebutter", "schlagobers", "sauerrahm", "topfen", "joghurt", "bergbaron"],
-    "Fleisch": ["fleisch", "hühner", "faschiertes", "schopf", "rind", "schwein", "pute", "schnitzel", "kotelett"],
-    "Tiefkühlprodukte": ["pizza", "fischstäbchen", "pommes", "tiefkühl", "eis", "cremespinat", "iglo", "dorsch", "lachs"],
-    "Konserven": ["thunfisch", "mais", "polpa", "dose", "pasta", "spaghetti", "penne", "nudeln", "fusilli", "hörnchen"],
-    "Tier Nahrung": ["katzenfutter", "hundefutter", "whiskas", "purina", "pedigree", "dreamies", "cesar"],
+    "Obst": ["apfel", "äpfel", "banane", "clementine", "mandarine", "birne", "erdbeere", "himbeere", "marille", "zwetschke", "kirsche", "traube", "orange", "zitrone", "kiwi", "avocado", "melone", "granatapfel", "mango", "ananas"],
+    "Gemüse": ["tomate", "erdäpfel", "kartoffel", "karotte", "paprika", "zwiebel", "chinakohl", "salat", "gurke", "brokkoli", "zucchini", "melanzani", "champignon", "lauch", "knoblauch", "sellerie", "kohlrabi", "karfiol", "kraut", "fisolen", "kürbis", "spargel", "radieschen", "spinat", "rucola", "rettich", "rübe"],
+    "Wurst": ["wurst", "extrawurst", "frankfurter", "salami", "käsekrainer", "schinken", "neuburger", "leberkäse", "kantwurst", "braunschweiger", "krakauer", "knacker", "speck", "streichwurst", "geselcht", "aufschnitt"],
+    "Käse & Milchprodukte": ["käse", "bergkäse", "emmentaler", "gouda", "edamer", "mozzarella", "camembert", "frischkäse", "milch", "vollmilch", "butter", "teebutter", "schlagobers", "sauerrahm", "topfen", "joghurt", "bergbaron", "sahne", "quark", "feta", "parmesan"],
+    "Fleisch": ["fleisch", "hühner", "faschiertes", "schopf", "rind", "schwein", "pute", "schnitzel", "kotelett", "filet", "braten", "ente", "gans"],
+    "Pasta": ["pasta", "nudel", "spaghetti", "penne", "fusilli", "maccheroni", "tagliatelle", "lasagne", "rigatoni", "hörnchen", "spiralen", "barilla", "recheis"],
+    "Tiefkühlprodukte": ["pizza", "fischstäbchen", "pommes", "tiefkühl", "eis", "cremespinat", "iglo", "dorsch", "lachs", "tk "],
+    "Tier Nahrung": ["katzenfutter", "hundefutter", "whiskas", "purina", "pedigree", "dreamies", "cesar", "katze", "hund"],
     "Waschmittel": ["waschmittel", "persil", "ariel", "lenor", "weichspüler", "fewa", "tandil"],
-    "Kosmetika": ["nivea", "duschgel", "shampoo", "zahnpasta", "deo", "creme"],
-    "Kaffee & Getränke": ["kaffee", "espresso", "dallmayr", "jacobs", "tchibo", "meinl", "lavazza"]
+    "Kosmetika": ["nivea", "duschgel", "shampoo", "zahnpasta", "deo", "creme", "seife", "lotion"],
+    "Kaffee & Getränke": ["kaffee", "espresso", "dallmayr", "jacobs", "tchibo", "meinl", "lavazza", "saft", "limo", "wasser", "bier", "wein"],
+    "Konserven": ["thunfisch", "mais", "polpa", "dose", "bohnen", "erbsen", "linsen", "kichererbsen", "suppe"]
 }
 
 
@@ -36,7 +37,7 @@ def detect_category(title: str) -> str:
     for category, keywords in CATEGORY_RULES.items():
         if any(kw in lower for kw in keywords):
             return category
-    return "Konserven"
+    return "Aktionen"
 
 
 def generate_tags(title: str, brand: str, category: str) -> list:
@@ -110,7 +111,7 @@ def fetch_lidl(start_id: int) -> list:
 
             price_val = round(float(price_num), 2)
             old_num = price_obj.get("oldPrice")
-            old_val = round(float(old_num), 2) if old_num and float(old_num) > price_val else round(price_val * 1.25, 2)
+            old_val = round(float(old_num), 2) if old_num and float(old_num) > price_val else round(price_val * 1.4, 2)
 
             brand_obj = entry.get("brand")
             brand = brand_obj.get("name") if isinstance(brand_obj, dict) else (brand_obj or "LIDL")
@@ -163,7 +164,7 @@ def fetch_penny(start_id: int) -> list:
                 continue
 
             price_val = found_prices[0]
-            old_val = max(found_prices[1:]) if len(found_prices) > 1 and max(found_prices[1:]) > price_val else round(price_val * 1.25, 2)
+            old_val = max(found_prices[1:]) if len(found_prices) > 1 and max(found_prices[1:]) > price_val else round(price_val * 1.4, 2)
 
             brand = "PENNY"
             for txt in texts[1:4]:
@@ -242,7 +243,7 @@ def fetch_hofer(start_id: int) -> list:
                 continue
 
             price_val = round(float(cents) / 100.0, 2)
-            old_val = round(price_val * 1.25, 2)
+            old_val = round(price_val * 1.4, 2)
             brand = (entry.get("brandName") or "HOFER").strip()
             unit = (entry.get("sellingUnitDisplay") or "Packung").strip()
             category = detect_category(name)
