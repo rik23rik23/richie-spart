@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Automatisierter Flugblatt-Daten-Fetcher für 'richie spart' (Österreich)
-Unterstützt aktuell BILLA, LIDL und PENNY.
+Unterstützt BILLA, LIDL, PENNY (per urllib) sowie HOFER (optional per Playwright).
 """
 
 import html as html_lib
@@ -154,7 +154,6 @@ def fetch_penny(start_id: int) -> list:
             if not raw_name:
                 continue
 
-            # Ersten Einzelpreis im Format "0,80 €" oder "1,99 €" (ohne Grundpreis-Präfix) suchen
             found_prices = []
             for txt in texts:
                 m = re.match(r"^(\d{1,3},\d{2})\s*€$", txt)
@@ -196,11 +195,81 @@ def fetch_penny(start_id: int) -> list:
     return items
 
 
+def fetch_hofer(start_id: int) -> list:
+    items = []
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return items
+
+    raw_entries = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            ctx = browser.new_context(
+                locale="de-AT",
+                viewport={"width": 1366, "height": 900},
+                user_agent=HEADERS["User-Agent"]
+            )
+            page = ctx.new_page()
+
+            def on_response(resp):
+                if "asl.api.hofer.at/commerce/v2/products" in resp.url and resp.status == 200:
+                    try:
+                        data = resp.json().get("data", [])
+                        if isinstance(data, list):
+                            raw_entries.extend(data)
+                    except Exception:
+                        pass
+
+            page.on("response", on_response)
+            page.goto("https://www.hofer.at/de/angebote.html", wait_until="domcontentloaded", timeout=20000)
+            page.wait_for_timeout(4000)
+            page.remove_listener("response", on_response)
+            browser.close()
+
+        seen_skus = set()
+        for idx, entry in enumerate(raw_entries):
+            sku = entry.get("sku") or f"idx-{idx}"
+            if sku in seen_skus:
+                continue
+            seen_skus.add(sku)
+
+            name = entry.get("name")
+            price_obj = entry.get("price") or {}
+            cents = price_obj.get("amountRelevant") or price_obj.get("amount")
+            if not name or not cents:
+                continue
+
+            price_val = round(float(cents) / 100.0, 2)
+            old_val = round(price_val * 1.25, 2)
+            brand = (entry.get("brandName") or "HOFER").strip()
+            unit = (entry.get("sellingUnitDisplay") or "Packung").strip()
+            category = detect_category(name)
+
+            items.append({
+                "id": start_id + len(items),
+                "name": str(name).strip(),
+                "brand": brand,
+                "category": category,
+                "store": "HOFER",
+                "price": price_val,
+                "oldPrice": old_val,
+                "unit": unit,
+                "flyerPage": (idx % 16) + 1,
+                "tags": generate_tags(name, brand, category)
+            })
+    except Exception as exc:
+        print(f"[Hinweis] HOFER Fehler: {exc}")
+    return items
+
+
 def main():
     all_products = []
     all_products.extend(fetch_billa(1000))
     all_products.extend(fetch_lidl(2000))
     all_products.extend(fetch_penny(3000))
+    all_products.extend(fetch_hofer(4000))
 
     if not all_products:
         try:

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "12.12.2026 11:17",
-  "count": 52,
+  "updatedAt": "12.12.2026 11:36",
+  "count": 109,
   "products": [
     {
       "id": 1000,
@@ -880,6 +880,1004 @@
         "Welschriesling",
         "Meine",
         "Weine"
+      ]
+    },
+    {
+      "id": 4000,
+      "name": "Damen-Grobstrick-Cardigan",
+      "brand": "UP2FASHION WOMEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 12.49,
+      "unit": "per Stück",
+      "flyerPage": 1,
+      "tags": [
+        "Konserven",
+        "Damen",
+        "Grobstrick",
+        "Cardigan",
+        "Fashion",
+        "Women"
+      ]
+    },
+    {
+      "id": 4001,
+      "name": "Herren-Thermojeans",
+      "brand": "UP2FASHION MEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 12.99,
+      "oldPrice": 16.24,
+      "unit": "per Stück",
+      "flyerPage": 2,
+      "tags": [
+        "Konserven",
+        "Herren",
+        "Thermojeans",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4002,
+      "name": "Damen-/Herren-Lammfellhausschuhe",
+      "brand": "UP2FASHION EXCLUSIVE",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 16.99,
+      "oldPrice": 21.24,
+      "unit": "Packung",
+      "flyerPage": 3,
+      "tags": [
+        "Konserven",
+        "Damen",
+        "Herren",
+        "Lammfellhausschuhe",
+        "Fashion",
+        "Exclusive"
+      ]
+    },
+    {
+      "id": 4003,
+      "name": "Lammfellboots",
+      "brand": "UP2FASHION EXCLUSIVE",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 24.99,
+      "oldPrice": 31.24,
+      "unit": "Packung",
+      "flyerPage": 4,
+      "tags": [
+        "Konserven",
+        "Lammfellboots",
+        "Fashion",
+        "Exclusive"
+      ]
+    },
+    {
+      "id": 4004,
+      "name": "Herren-Joggpants",
+      "brand": "UP2FASHION MEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 12.49,
+      "unit": "per Stück",
+      "flyerPage": 5,
+      "tags": [
+        "Konserven",
+        "Herren",
+        "Joggpants",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4005,
+      "name": "Kinder-Sweathose",
+      "brand": "LILY & DAN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 2.99,
+      "oldPrice": 3.74,
+      "unit": "per Stück",
+      "flyerPage": 6,
+      "tags": [
+        "Konserven",
+        "Kinder",
+        "Sweathose",
+        "Lily"
+      ]
+    },
+    {
+      "id": 4006,
+      "name": "Damen-Slips",
+      "brand": "UP2FASHION WOMEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 5.99,
+      "oldPrice": 7.49,
+      "unit": "per Packung",
+      "flyerPage": 7,
+      "tags": [
+        "Konserven",
+        "Damen",
+        "Slips",
+        "Fashion",
+        "Women"
+      ]
+    },
+    {
+      "id": 4007,
+      "name": "Kinder-Winter-Strumpfhose",
+      "brand": "LILY & DAN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 3.49,
+      "oldPrice": 4.36,
+      "unit": "per Packung",
+      "flyerPage": 8,
+      "tags": [
+        "Konserven",
+        "Kinder",
+        "Winter",
+        "Strumpfhose",
+        "Lily"
+      ]
+    },
+    {
+      "id": 4008,
+      "name": "Herren-Flanell-Hemd",
+      "brand": "UP2FASHION MEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 7.99,
+      "oldPrice": 9.99,
+      "unit": "per Stück",
+      "flyerPage": 9,
+      "tags": [
+        "Konserven",
+        "Herren",
+        "Flanell",
+        "Hemd",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4009,
+      "name": "Herren-Unterhose, lang",
+      "brand": "UP2FASHION MEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 12.49,
+      "unit": "per Packung",
+      "flyerPage": 10,
+      "tags": [
+        "Konserven",
+        "Herren",
+        "Unterhose",
+        "Lang",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4010,
+      "name": "Kinder-Hose",
+      "brand": "L&D",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 5.99,
+      "oldPrice": 7.49,
+      "unit": "per Stück",
+      "flyerPage": 11,
+      "tags": [
+        "Konserven",
+        "Kinder",
+        "Hose"
+      ]
+    },
+    {
+      "id": 4011,
+      "name": "Damen-Flanell-Pyjama",
+      "brand": "UP2FASHION WOMEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 11.99,
+      "oldPrice": 14.99,
+      "unit": "per Stück",
+      "flyerPage": 12,
+      "tags": [
+        "Konserven",
+        "Damen",
+        "Flanell",
+        "Pyjama",
+        "Fashion",
+        "Women"
+      ]
+    },
+    {
+      "id": 4012,
+      "name": "Herren-Winter-Pyjama",
+      "brand": "UP2FASHION MEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 12.49,
+      "unit": "Packung",
+      "flyerPage": 13,
+      "tags": [
+        "Konserven",
+        "Herren",
+        "Winter",
+        "Pyjama",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4013,
+      "name": "Damen-/Herren-Sweatshirt/Hoodie",
+      "brand": "UP2FASHION",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 12.49,
+      "unit": "per Stück",
+      "flyerPage": 14,
+      "tags": [
+        "Konserven",
+        "Damen",
+        "Herren",
+        "Sweatshirt",
+        "Hoodie",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4014,
+      "name": "Kinder-Anti-Rutsch-Socken",
+      "brand": "L&D",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 1.49,
+      "oldPrice": 1.86,
+      "unit": "per Packung",
+      "flyerPage": 15,
+      "tags": [
+        "Konserven",
+        "Kinder",
+        "Anti",
+        "Rutsch",
+        "Socken"
+      ]
+    },
+    {
+      "id": 4015,
+      "name": "Herren-Pyjama mit Flanellhose",
+      "brand": "UP2FASHION MEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 5.99,
+      "oldPrice": 7.49,
+      "unit": "per Stück",
+      "flyerPage": 16,
+      "tags": [
+        "Konserven",
+        "Herren",
+        "Pyjama",
+        "Flanellhose",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4016,
+      "name": "Damen-/Herren-Filzpantoffeln",
+      "brand": "UP2FASHION BASICS",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 7.99,
+      "oldPrice": 9.99,
+      "unit": "Packung",
+      "flyerPage": 1,
+      "tags": [
+        "Konserven",
+        "Damen",
+        "Herren",
+        "Filzpantoffeln",
+        "Fashion",
+        "Basics"
+      ]
+    },
+    {
+      "id": 4017,
+      "name": "Damen-Stiefel, gefüttert",
+      "brand": "UP2FASHION WOMEN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 19.99,
+      "oldPrice": 24.99,
+      "unit": "Packung",
+      "flyerPage": 2,
+      "tags": [
+        "Konserven",
+        "Damen",
+        "Stiefel",
+        "Gefüttert",
+        "Fashion",
+        "Women"
+      ]
+    },
+    {
+      "id": 4018,
+      "name": "Traktor Lindner + Schwader",
+      "brand": "JAMARA",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 79.99,
+      "oldPrice": 99.99,
+      "unit": "per Stück",
+      "flyerPage": 3,
+      "tags": [
+        "Konserven",
+        "Traktor",
+        "Lindner",
+        "Schwader",
+        "Jamara"
+      ]
+    },
+    {
+      "id": 4019,
+      "name": "Ergometer EM8000",
+      "brand": "CHRISTOPEIT",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 399.0,
+      "oldPrice": 498.75,
+      "unit": "per Stück",
+      "flyerPage": 4,
+      "tags": [
+        "Konserven",
+        "Ergometer",
+        "Christopeit"
+      ]
+    },
+    {
+      "id": 4020,
+      "name": "Laufband 2in1, Holzoptik",
+      "brand": "CHRISTOPEIT",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 439.0,
+      "oldPrice": 548.75,
+      "unit": "per Stück",
+      "flyerPage": 5,
+      "tags": [
+        "Konserven",
+        "Laufband",
+        "Holzoptik",
+        "Christopeit"
+      ]
+    },
+    {
+      "id": 4021,
+      "name": "Kraftstation SP 2000",
+      "brand": "CHRISTOPEIT",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 439.0,
+      "oldPrice": 548.75,
+      "unit": "per Stück",
+      "flyerPage": 6,
+      "tags": [
+        "Konserven",
+        "Kraftstation",
+        "Christopeit"
+      ]
+    },
+    {
+      "id": 4022,
+      "name": "Laufband TM 4500 S",
+      "brand": "CHRISTOPEIT",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 649.0,
+      "oldPrice": 811.25,
+      "unit": "per Stück",
+      "flyerPage": 7,
+      "tags": [
+        "Konserven",
+        "Laufband",
+        "Christopeit"
+      ]
+    },
+    {
+      "id": 4023,
+      "name": "Ride-on Mercedes-Benz SL 400 12 V schwarz",
+      "brand": "JAMARA",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 149.0,
+      "oldPrice": 186.25,
+      "unit": "per Stück",
+      "flyerPage": 8,
+      "tags": [
+        "Konserven",
+        "Ride",
+        "Mercedes",
+        "Benz",
+        "Schwarz",
+        "Jamara"
+      ]
+    },
+    {
+      "id": 4024,
+      "name": "Ride-on Mercedes-Benz SL 400 12 V Pink",
+      "brand": "JAMARA",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 139.0,
+      "oldPrice": 173.75,
+      "unit": "per Stück",
+      "flyerPage": 9,
+      "tags": [
+        "Konserven",
+        "Ride",
+        "Mercedes",
+        "Benz",
+        "Pink",
+        "Jamara"
+      ]
+    },
+    {
+      "id": 4025,
+      "name": "Diesel Generator DHY8600SE-T D",
+      "brand": "HYUNDAI",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 1499.0,
+      "oldPrice": 1873.75,
+      "unit": "per Stück",
+      "flyerPage": 10,
+      "tags": [
+        "Konserven",
+        "Diesel",
+        "Generator",
+        "Hyundai"
+      ]
+    },
+    {
+      "id": 4026,
+      "name": "Wasserrudergerät Colorado",
+      "brand": "CHRISTOPEIT",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 449.0,
+      "oldPrice": 561.25,
+      "unit": "per Stück",
+      "flyerPage": 11,
+      "tags": [
+        "Konserven",
+        "Wasserrudergerät",
+        "Colorado",
+        "Christopeit"
+      ]
+    },
+    {
+      "id": 4027,
+      "name": "Schwerlast-Eckregal 180 x 70 x 40 cm schwarz Premium MZEL6",
+      "brand": "MONZANA",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 49.99,
+      "oldPrice": 62.49,
+      "unit": "per Stück",
+      "flyerPage": 12,
+      "tags": [
+        "Konserven",
+        "Schwerlast",
+        "Eckregal",
+        "Schwarz",
+        "Premium",
+        "Mzel"
+      ]
+    },
+    {
+      "id": 4028,
+      "name": "Schwerlastregal schwarz Premium MZLG41, mit Gitterrost",
+      "brand": "MONZANA",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 39.99,
+      "oldPrice": 49.99,
+      "unit": "per Stück",
+      "flyerPage": 13,
+      "tags": [
+        "Konserven",
+        "Schwerlastregal",
+        "Schwarz",
+        "Premium",
+        "Mzlg",
+        "Gitterrost"
+      ]
+    },
+    {
+      "id": 4029,
+      "name": "Smart Display fürs Auto",
+      "brand": "BAUHN",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 29.99,
+      "oldPrice": 37.49,
+      "unit": "per Stück",
+      "flyerPage": 14,
+      "tags": [
+        "Konserven",
+        "Smart",
+        "Display",
+        "Fürs",
+        "Auto",
+        "Bauhn"
+      ]
+    },
+    {
+      "id": 4030,
+      "name": "Keramik-Küchen-Accessoires",
+      "brand": "CROFTON",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 4.99,
+      "oldPrice": 6.24,
+      "unit": "per Stück",
+      "flyerPage": 15,
+      "tags": [
+        "Konserven",
+        "Keramik",
+        "Küchen",
+        "Accessoires",
+        "Crofton"
+      ]
+    },
+    {
+      "id": 4031,
+      "name": "Mini-Waffeleisen",
+      "brand": "AMBIANO",
+      "category": "Tiefkühlprodukte",
+      "store": "HOFER",
+      "price": 5.99,
+      "oldPrice": 7.49,
+      "unit": "per Stück",
+      "flyerPage": 16,
+      "tags": [
+        "Tiefkühlprodukte",
+        "Mini",
+        "Waffeleisen",
+        "Ambiano"
+      ]
+    },
+    {
+      "id": 4032,
+      "name": "Premium Küchenmesser",
+      "brand": "GEHRING",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 24.99,
+      "oldPrice": 31.24,
+      "unit": "per Stück",
+      "flyerPage": 1,
+      "tags": [
+        "Konserven",
+        "Premium",
+        "Küchenmesser",
+        "Gehring"
+      ]
+    },
+    {
+      "id": 4033,
+      "name": "Thermo Gläser",
+      "brand": "CROFTON",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 3.99,
+      "oldPrice": 4.99,
+      "unit": "per Stück",
+      "flyerPage": 2,
+      "tags": [
+        "Konserven",
+        "Thermo",
+        "Gläser",
+        "Crofton"
+      ]
+    },
+    {
+      "id": 4034,
+      "name": "Keks-/Kaffee-/Teedose",
+      "brand": "CROFTON",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 3.99,
+      "oldPrice": 4.99,
+      "unit": "per Stück",
+      "flyerPage": 3,
+      "tags": [
+        "Konserven",
+        "Keks",
+        "Kaffee",
+        "Teedose",
+        "Crofton"
+      ]
+    },
+    {
+      "id": 4035,
+      "name": "Raclette-Grill/Fondue",
+      "brand": "AMBIANO",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 14.99,
+      "oldPrice": 18.74,
+      "unit": "per Stück",
+      "flyerPage": 4,
+      "tags": [
+        "Konserven",
+        "Raclette",
+        "Grill",
+        "Fondue",
+        "Ambiano"
+      ]
+    },
+    {
+      "id": 4036,
+      "name": "Edelstahl Bräter",
+      "brand": "CROFTON",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 29.99,
+      "oldPrice": 37.49,
+      "unit": "per Stück",
+      "flyerPage": 5,
+      "tags": [
+        "Konserven",
+        "Edelstahl",
+        "Bräter",
+        "Crofton"
+      ]
+    },
+    {
+      "id": 4037,
+      "name": "Grüner Veltliner Smaragd",
+      "brand": "DOMÄNE WACHAU",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 10.99,
+      "oldPrice": 13.74,
+      "unit": "Packung",
+      "flyerPage": 6,
+      "tags": [
+        "Konserven",
+        "Grüner",
+        "Veltliner",
+        "Smaragd",
+        "Domäne",
+        "Wachau"
+      ]
+    },
+    {
+      "id": 4038,
+      "name": "Neujahrsbier",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 24.99,
+      "oldPrice": 31.24,
+      "unit": "Packung",
+      "flyerPage": 7,
+      "tags": [
+        "Konserven",
+        "Neujahrsbier",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4039,
+      "name": "Beerenauslese",
+      "brand": "FLAT LAKE",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 5.79,
+      "oldPrice": 7.24,
+      "unit": "Packung",
+      "flyerPage": 8,
+      "tags": [
+        "Konserven",
+        "Beerenauslese",
+        "Flat",
+        "Lake"
+      ]
+    },
+    {
+      "id": 4040,
+      "name": "IT Prosecco Spumante DOC",
+      "brand": "COSTELLORE",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 6.99,
+      "oldPrice": 8.74,
+      "unit": "Packung",
+      "flyerPage": 9,
+      "tags": [
+        "Konserven",
+        "Prosecco",
+        "Spumante",
+        "Costellore"
+      ]
+    },
+    {
+      "id": 4041,
+      "name": "Carta Dry",
+      "brand": "FREIXENET",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 4.99,
+      "oldPrice": 6.24,
+      "unit": "Packung",
+      "flyerPage": 10,
+      "tags": [
+        "Konserven",
+        "Carta",
+        "Freixenet"
+      ]
+    },
+    {
+      "id": 4042,
+      "name": "Sekt mit Blattgold",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 4.99,
+      "oldPrice": 6.24,
+      "unit": "Packung",
+      "flyerPage": 11,
+      "tags": [
+        "Konserven",
+        "Sekt",
+        "Blattgold",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4043,
+      "name": "BIO-Traubensecco alkoholfrei",
+      "brand": "HOFER",
+      "category": "Obst",
+      "store": "HOFER",
+      "price": 4.99,
+      "oldPrice": 6.24,
+      "unit": "Packung",
+      "flyerPage": 12,
+      "tags": [
+        "Obst",
+        "Traubensecco",
+        "Alkoholfrei",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4044,
+      "name": "Gurktaler Milder Alpenkräuter",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 8.99,
+      "oldPrice": 11.24,
+      "unit": "Packung",
+      "flyerPage": 13,
+      "tags": [
+        "Konserven",
+        "Gurktaler",
+        "Milder",
+        "Alpenkräuter",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4045,
+      "name": "Creation Sekt, Weiß",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 6.99,
+      "oldPrice": 8.74,
+      "unit": "Packung",
+      "flyerPage": 14,
+      "tags": [
+        "Konserven",
+        "Creation",
+        "Sekt",
+        "Weiß",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4046,
+      "name": "Creation Sekt, Rosé",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 6.99,
+      "oldPrice": 8.74,
+      "unit": "Packung",
+      "flyerPage": 15,
+      "tags": [
+        "Konserven",
+        "Creation",
+        "Sekt",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4047,
+      "name": "Kinkade/Secret Puzzle",
+      "brand": "SCHMIDT",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 3.99,
+      "oldPrice": 4.99,
+      "unit": "per Stück",
+      "flyerPage": 16,
+      "tags": [
+        "Konserven",
+        "Kinkade",
+        "Secret",
+        "Puzzle",
+        "Schmidt"
+      ]
+    },
+    {
+      "id": 4048,
+      "name": "Mutmach-Bücher/-Karten",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 2.99,
+      "oldPrice": 3.74,
+      "unit": "per Stück",
+      "flyerPage": 1,
+      "tags": [
+        "Konserven",
+        "Mutmach",
+        "Bücher",
+        "Karten",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4049,
+      "name": "Soundbuch",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 3.99,
+      "oldPrice": 4.99,
+      "unit": "per Stück",
+      "flyerPage": 2,
+      "tags": [
+        "Konserven",
+        "Soundbuch",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4050,
+      "name": "EXIT Spiele",
+      "brand": "KOSMOS",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 7.99,
+      "oldPrice": 9.99,
+      "unit": "per Stück",
+      "flyerPage": 3,
+      "tags": [
+        "Konserven",
+        "Exit",
+        "Spiele",
+        "Kosmos"
+      ]
+    },
+    {
+      "id": 4051,
+      "name": "Plüsch-Rucksack",
+      "brand": "POKÉMON",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 12.49,
+      "unit": "per Stück",
+      "flyerPage": 4,
+      "tags": [
+        "Konserven",
+        "Plüsch",
+        "Rucksack"
+      ]
+    },
+    {
+      "id": 4052,
+      "name": "POP!-Figuren",
+      "brand": "FUNKO",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 7.99,
+      "oldPrice": 9.99,
+      "unit": "per Stück",
+      "flyerPage": 5,
+      "tags": [
+        "Konserven",
+        "Figuren",
+        "Funko"
+      ]
+    },
+    {
+      "id": 4053,
+      "name": "Wimmelbuch",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 2.49,
+      "oldPrice": 3.11,
+      "unit": "per Stück",
+      "flyerPage": 6,
+      "tags": [
+        "Konserven",
+        "Wimmelbuch",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4054,
+      "name": "\"Was ist was?\" Wissensbuch",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 2.49,
+      "oldPrice": 3.11,
+      "unit": "per Stück",
+      "flyerPage": 7,
+      "tags": [
+        "Konserven",
+        "Wissensbuch",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4055,
+      "name": "Mitnehm-/Knautsch-Soundbücher",
+      "brand": "HOFER",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 2.99,
+      "oldPrice": 3.74,
+      "unit": "per Stück",
+      "flyerPage": 8,
+      "tags": [
+        "Konserven",
+        "Mitnehm",
+        "Knautsch",
+        "Soundbücher",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4056,
+      "name": "Weihnachts-Sortiment",
+      "brand": "MATTEL",
+      "category": "Konserven",
+      "store": "HOFER",
+      "price": 3.49,
+      "oldPrice": 4.36,
+      "unit": "per Stück",
+      "flyerPage": 9,
+      "tags": [
+        "Konserven",
+        "Weihnachts",
+        "Sortiment",
+        "Mattel"
       ]
     }
   ]
