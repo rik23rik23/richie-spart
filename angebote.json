@@ -1,6 +1,6 @@
 {
-  "updatedAt": "12.12.2026 12:09",
-  "count": 131,
+  "updatedAt": "14.12.2026 07:56",
+  "count": 124,
   "products": [
     {
       "id": 1000,
@@ -39,29 +39,12 @@
     },
     {
       "id": 1002,
-      "name": "Iglo Kochsalat mit Erbsen",
-      "brand": "iglo",
-      "category": "Gemüse",
-      "store": "BILLA",
-      "price": 2.79,
-      "oldPrice": 3.99,
-      "unit": "g",
-      "flyerPage": 13,
-      "tags": [
-        "Gemüse",
-        "Iglo",
-        "Kochsalat",
-        "Erbsen"
-      ]
-    },
-    {
-      "id": 1003,
       "name": "Kuner Mayonnaise 50%",
       "brand": "Kuner",
       "category": "Aktionen",
       "store": "BILLA",
-      "price": 1.79,
-      "oldPrice": 2.39,
+      "price": 2.39,
+      "oldPrice": 3.39,
       "unit": "ml",
       "flyerPage": 20,
       "tags": [
@@ -71,7 +54,7 @@
       ]
     },
     {
-      "id": 1004,
+      "id": 1003,
       "name": "Darbo Orangen Marmelade",
       "brand": "Darbo",
       "category": "Obst",
@@ -88,40 +71,7 @@
       ]
     },
     {
-      "id": 1005,
-      "name": "Iglo Bunter Beerenmix",
-      "brand": "iglo",
-      "category": "Tiefkühlprodukte",
-      "store": "BILLA",
-      "price": 4.19,
-      "oldPrice": 5.99,
-      "unit": "g",
-      "flyerPage": 16,
-      "tags": [
-        "Tiefkühlprodukte",
-        "Iglo",
-        "Bunter",
-        "Beerenmix"
-      ]
-    },
-    {
-      "id": 1006,
-      "name": "Teekanne Früchtetee",
-      "brand": "Teekanne",
-      "category": "Aktionen",
-      "store": "BILLA",
-      "price": 2.84,
-      "oldPrice": 3.79,
-      "unit": "Packung",
-      "flyerPage": 1,
-      "tags": [
-        "Aktionen",
-        "Teekanne",
-        "Früchtetee"
-      ]
-    },
-    {
-      "id": 1007,
+      "id": 1004,
       "name": "Jacobs Monarch Ganze Bohne",
       "brand": "Jacobs",
       "category": "Kaffee & Getränke",
@@ -139,89 +89,7 @@
       ]
     },
     {
-      "id": 1008,
-      "name": "Teekanne Fixbutte",
-      "brand": "Teekanne",
-      "category": "Aktionen",
-      "store": "BILLA",
-      "price": 3.29,
-      "oldPrice": 4.39,
-      "unit": "Paket",
-      "flyerPage": 18,
-      "tags": [
-        "Aktionen",
-        "Teekanne",
-        "Fixbutte"
-      ]
-    },
-    {
-      "id": 1009,
-      "name": "Teekanne Fixminze",
-      "brand": "Teekanne",
-      "category": "Aktionen",
-      "store": "BILLA",
-      "price": 3.29,
-      "oldPrice": 4.39,
-      "unit": "Paket",
-      "flyerPage": 19,
-      "tags": [
-        "Aktionen",
-        "Teekanne",
-        "Fixminze"
-      ]
-    },
-    {
-      "id": 1010,
-      "name": "Teekanne Fixmille",
-      "brand": "Teekanne",
-      "category": "Aktionen",
-      "store": "BILLA",
-      "price": 3.29,
-      "oldPrice": 4.39,
-      "unit": "Packung",
-      "flyerPage": 20,
-      "tags": [
-        "Aktionen",
-        "Teekanne",
-        "Fixmille"
-      ]
-    },
-    {
-      "id": 1011,
-      "name": "Twinings Earl Grey",
-      "brand": "Twinings",
-      "category": "Aktionen",
-      "store": "BILLA",
-      "price": 4.72,
-      "oldPrice": 6.29,
-      "unit": "Packung",
-      "flyerPage": 7,
-      "tags": [
-        "Aktionen",
-        "Twinings",
-        "Earl",
-        "Grey"
-      ]
-    },
-    {
-      "id": 1012,
-      "name": "Twinings English Breakfast",
-      "brand": "Twinings",
-      "category": "Aktionen",
-      "store": "BILLA",
-      "price": 4.72,
-      "oldPrice": 6.29,
-      "unit": "Packung",
-      "flyerPage": 8,
-      "tags": [
-        "Aktionen",
-        "Twinings",
-        "English",
-        "Breakfast"
-      ]
-    },
-    {
-      "id": 1013,
+      "id": 1005,
       "name": "Milka Von Herzen Haselnusscreme",
       "brand": "Milka",
       "category": "Kosmetika",
@@ -238,13 +106,13 @@
       ]
     },
     {
-      "id": 1014,
+      "id": 1006,
       "name": "Rauch Happy Day Johannisbeernektar",
       "brand": "Rauch",
       "category": "Aktionen",
       "store": "BILLA",
-      "price": 1.89,
-      "oldPrice": 2.52,
+      "price": 2.52,
+      "oldPrice": 2.99,
       "unit": "liter",
       "flyerPage": 13,
       "tags": [
@@ -255,7 +123,7 @@
       ]
     },
     {
-      "id": 1015,
+      "id": 1007,
       "name": "Iglo Polar-Dorsch Knusperhülle",
       "brand": "iglo",
       "category": "Tiefkühlprodukte",
@@ -273,13 +141,13 @@
       ]
     },
     {
-      "id": 1016,
+      "id": 1008,
       "name": "Rauch Happy Day Ananassaft",
       "brand": "Rauch",
       "category": "Obst",
       "store": "BILLA",
-      "price": 1.89,
-      "oldPrice": 2.52,
+      "price": 2.52,
+      "oldPrice": 2.99,
       "unit": "liter",
       "flyerPage": 15,
       "tags": [
@@ -290,25 +158,7 @@
       ]
     },
     {
-      "id": 1017,
-      "name": "Benco Power Plus Kakao",
-      "brand": "Benco",
-      "category": "Aktionen",
-      "store": "BILLA",
-      "price": 8.62,
-      "oldPrice": 11.49,
-      "unit": "kg",
-      "flyerPage": 18,
-      "tags": [
-        "Aktionen",
-        "Benco",
-        "Power",
-        "Plus",
-        "Kakao"
-      ]
-    },
-    {
-      "id": 1018,
+      "id": 1009,
       "name": "efko Pußtasalat",
       "brand": "Efko",
       "category": "Gemüse",
@@ -324,7 +174,7 @@
       ]
     },
     {
-      "id": 1019,
+      "id": 1010,
       "name": "efko Rote Rüben Salat",
       "brand": "Efko",
       "category": "Gemüse",
@@ -342,7 +192,7 @@
       ]
     },
     {
-      "id": 1020,
+      "id": 1011,
       "name": "Iglo Rotkraut",
       "brand": "iglo",
       "category": "Gemüse",
@@ -358,7 +208,7 @@
       ]
     },
     {
-      "id": 1021,
+      "id": 1012,
       "name": "Knorr Meisterkessel Südtiroler Bauernsuppe",
       "brand": "Knorr",
       "category": "Tiefkühlprodukte",
@@ -376,7 +226,7 @@
       ]
     },
     {
-      "id": 1022,
+      "id": 1013,
       "name": "efko Delikatess Gurken",
       "brand": "Efko",
       "category": "Gemüse",
@@ -393,7 +243,7 @@
       ]
     },
     {
-      "id": 1023,
+      "id": 1014,
       "name": "Hengstenberg Sticksi Gurken süß-würzig",
       "brand": "Hengstenberg",
       "category": "Gemüse",
@@ -411,7 +261,7 @@
       ]
     },
     {
-      "id": 1024,
+      "id": 1015,
       "name": "Fernet Branca",
       "brand": "Fernet",
       "category": "Aktionen",
@@ -427,7 +277,7 @@
       ]
     },
     {
-      "id": 1025,
+      "id": 1016,
       "name": "efko Bohnensalat",
       "brand": "Efko",
       "category": "Gemüse",
@@ -443,7 +293,7 @@
       ]
     },
     {
-      "id": 1026,
+      "id": 1017,
       "name": "Knorr Klare Suppe Pflanzlich",
       "brand": "Knorr",
       "category": "Konserven",
@@ -458,23 +308,6 @@
         "Klare",
         "Suppe",
         "Pflanzlich"
-      ]
-    },
-    {
-      "id": 1027,
-      "name": "Cafe Hag Löslich Koffeinfrei",
-      "brand": "Cafe Hag",
-      "category": "Aktionen",
-      "store": "BILLA",
-      "price": 6.74,
-      "oldPrice": 8.99,
-      "unit": "g",
-      "flyerPage": 2,
-      "tags": [
-        "Aktionen",
-        "Cafe",
-        "Löslich",
-        "Koffeinfrei"
       ]
     },
     {
@@ -533,23 +366,56 @@
     },
     {
       "id": 2003,
-      "name": "Deluxe MSC Thunfisch-Steaks",
-      "brand": "Deluxe",
-      "category": "Konserven",
+      "name": "Forellenfilets",
+      "brand": "LIDL",
+      "category": "Fleisch",
       "store": "LIDL",
-      "price": 5.49,
-      "oldPrice": 7.69,
-      "unit": "Ja 225 g",
+      "price": 2.59,
+      "oldPrice": 3.29,
+      "unit": "Je 125 g",
       "flyerPage": 4,
       "tags": [
-        "Konserven",
-        "Deluxe",
-        "Thunfisch",
-        "Steaks"
+        "Fleisch",
+        "Forellenfilets",
+        "Lidl"
       ]
     },
     {
       "id": 2004,
+      "name": "Forellenfilets (Natur)",
+      "brand": "NAUTICA",
+      "category": "Fleisch",
+      "store": "LIDL",
+      "price": 2.59,
+      "oldPrice": 3.29,
+      "unit": "Je 125 g",
+      "flyerPage": 5,
+      "tags": [
+        "Fleisch",
+        "Forellenfilets",
+        "Natur",
+        "Nautica"
+      ]
+    },
+    {
+      "id": 2005,
+      "name": "Forellenfilets (Pfeffer)",
+      "brand": "LIDL",
+      "category": "Fleisch",
+      "store": "LIDL",
+      "price": 2.59,
+      "oldPrice": 3.29,
+      "unit": "Je 125 g",
+      "flyerPage": 6,
+      "tags": [
+        "Fleisch",
+        "Forellenfilets",
+        "Pfeffer",
+        "Lidl"
+      ]
+    },
+    {
+      "id": 2006,
       "name": "DELUXE Italienische Wurstspezialitäten",
       "brand": "DELUXE",
       "category": "Wurst",
@@ -557,7 +423,7 @@
       "price": 1.99,
       "oldPrice": 2.79,
       "unit": "Je 100 g",
-      "flyerPage": 5,
+      "flyerPage": 7,
       "tags": [
         "Wurst",
         "Deluxe",
@@ -566,7 +432,7 @@
       ]
     },
     {
-      "id": 2005,
+      "id": 2007,
       "name": "DELUXE Italienische Wurstspezialitäten (Salami Milano)",
       "brand": "DELUXE",
       "category": "Wurst",
@@ -574,7 +440,7 @@
       "price": 1.99,
       "oldPrice": 2.79,
       "unit": "Je 100 g",
-      "flyerPage": 6,
+      "flyerPage": 8,
       "tags": [
         "Wurst",
         "Deluxe",
@@ -585,7 +451,7 @@
       ]
     },
     {
-      "id": 2006,
+      "id": 2008,
       "name": "DELUXE Italienische Wurstspezialitäten (Spianata)",
       "brand": "DELUXE",
       "category": "Wurst",
@@ -593,7 +459,7 @@
       "price": 1.99,
       "oldPrice": 2.79,
       "unit": "Je 100 g",
-      "flyerPage": 7,
+      "flyerPage": 9,
       "tags": [
         "Wurst",
         "Deluxe",
@@ -603,7 +469,7 @@
       ]
     },
     {
-      "id": 2007,
+      "id": 2009,
       "name": "DELUXE Italienische Wurstspezialitäten (Mortadella Bolog. m Pist.)",
       "brand": "DELUXE",
       "category": "Wurst",
@@ -611,7 +477,7 @@
       "price": 1.99,
       "oldPrice": 2.79,
       "unit": "Je 100 g",
-      "flyerPage": 8,
+      "flyerPage": 10,
       "tags": [
         "Wurst",
         "Deluxe",
@@ -622,23 +488,97 @@
       ]
     },
     {
-      "id": 2008,
-      "name": "Kania Saucen-Box",
-      "brand": "Kania",
-      "category": "Aktionen",
+      "id": 2010,
+      "name": "DULANO Delikatess Schinken",
+      "brand": "DULANO",
+      "category": "Wurst",
       "store": "LIDL",
-      "price": 4.99,
-      "oldPrice": 6.99,
-      "unit": "Je 5x 130 ml",
-      "flyerPage": 14,
+      "price": 2.79,
+      "oldPrice": 3.79,
+      "unit": "Je 200 g",
+      "flyerPage": 15,
       "tags": [
-        "Aktionen",
-        "Kania",
-        "Saucen"
+        "Wurst",
+        "Dulano",
+        "Delikatess",
+        "Schinken"
       ]
     },
     {
-      "id": 2009,
+      "id": 2011,
+      "name": "DULANO Delikatess Schinken (Kochschinken Hauchdünn)",
+      "brand": "DULANO",
+      "category": "Wurst",
+      "store": "LIDL",
+      "price": 2.79,
+      "oldPrice": 3.79,
+      "unit": "Je 200 g",
+      "flyerPage": 16,
+      "tags": [
+        "Wurst",
+        "Dulano",
+        "Delikatess",
+        "Schinken",
+        "Kochschinken",
+        "Hauchdünn"
+      ]
+    },
+    {
+      "id": 2012,
+      "name": "DULANO Delikatess Schinken (Truthahnbrust Hauchdünn)",
+      "brand": "DULANO",
+      "category": "Wurst",
+      "store": "LIDL",
+      "price": 2.79,
+      "oldPrice": 3.79,
+      "unit": "Je 200 g",
+      "flyerPage": 1,
+      "tags": [
+        "Wurst",
+        "Dulano",
+        "Delikatess",
+        "Schinken",
+        "Truthahnbrust",
+        "Hauchdünn"
+      ]
+    },
+    {
+      "id": 2013,
+      "name": "DULANO Delikatess Schinken (Hähnchenbrust Hauchdünn)",
+      "brand": "DULANO",
+      "category": "Wurst",
+      "store": "LIDL",
+      "price": 2.79,
+      "oldPrice": 3.79,
+      "unit": "Je 200 g",
+      "flyerPage": 2,
+      "tags": [
+        "Wurst",
+        "Dulano",
+        "Delikatess",
+        "Schinken",
+        "Hähnchenbrust",
+        "Hauchdünn"
+      ]
+    },
+    {
+      "id": 2014,
+      "name": "Milbona Emmentaler Stück",
+      "brand": "Milbona",
+      "category": "Käse & Milchprodukte",
+      "store": "LIDL",
+      "price": 3.49,
+      "oldPrice": 4.89,
+      "unit": "Je 400 g",
+      "flyerPage": 4,
+      "tags": [
+        "Käse & Milchprodukte",
+        "Milbona",
+        "Emmentaler"
+      ]
+    },
+    {
+      "id": 2015,
       "name": "Favorina Gewürz Spekulatius",
       "brand": "Favorina",
       "category": "Aktionen",
@@ -646,7 +586,7 @@
       "price": 1.79,
       "oldPrice": 2.51,
       "unit": "Je 600 g",
-      "flyerPage": 15,
+      "flyerPage": 5,
       "tags": [
         "Aktionen",
         "Favorina",
@@ -655,132 +595,7 @@
       ]
     },
     {
-      "id": 2010,
-      "name": "MILBONA Joghurt nach griechischer Art",
-      "brand": "MILBONA",
-      "category": "Käse & Milchprodukte",
-      "store": "LIDL",
-      "price": 2.59,
-      "oldPrice": 3.23,
-      "unit": "Je 1 kg",
-      "flyerPage": 4,
-      "tags": [
-        "Käse & Milchprodukte",
-        "Milbona",
-        "Joghurt",
-        "Nach",
-        "Griechischer"
-      ]
-    },
-    {
-      "id": 2011,
-      "name": "MILBONA Joghurt nach griechischer Art (2 % Fett)",
-      "brand": "MILBONA",
-      "category": "Käse & Milchprodukte",
-      "store": "LIDL",
-      "price": 2.59,
-      "oldPrice": 3.23,
-      "unit": "Je 1 kg",
-      "flyerPage": 5,
-      "tags": [
-        "Käse & Milchprodukte",
-        "Milbona",
-        "Joghurt",
-        "Nach",
-        "Griechischer",
-        "Fett"
-      ]
-    },
-    {
-      "id": 2012,
-      "name": "MILBONA Joghurt nach griechischer Art (10 % Fett)",
-      "brand": "MILBONA",
-      "category": "Käse & Milchprodukte",
-      "store": "LIDL",
-      "price": 2.59,
-      "oldPrice": 3.23,
-      "unit": "Je 1 kg",
-      "flyerPage": 6,
-      "tags": [
-        "Käse & Milchprodukte",
-        "Milbona",
-        "Joghurt",
-        "Nach",
-        "Griechischer",
-        "Fett"
-      ]
-    },
-    {
-      "id": 2013,
-      "name": "Allini Prosecco Spumante Magnum",
-      "brand": "Allini",
-      "category": "Aktionen",
-      "store": "LIDL",
-      "price": 9.99,
-      "oldPrice": 13.99,
-      "unit": "Je 1,5 l",
-      "flyerPage": 7,
-      "tags": [
-        "Aktionen",
-        "Allini",
-        "Prosecco",
-        "Spumante",
-        "Magnum"
-      ]
-    },
-    {
-      "id": 2014,
-      "name": "Blühpflanze in Keramik",
-      "brand": "LIDL",
-      "category": "Aktionen",
-      "store": "LIDL",
-      "price": 4.99,
-      "oldPrice": 6.99,
-      "unit": "Je",
-      "flyerPage": 8,
-      "tags": [
-        "Aktionen",
-        "Blühpflanze",
-        "Keramik",
-        "Lidl"
-      ]
-    },
-    {
-      "id": 2015,
-      "name": "Deluxe Roquefort AOP",
-      "brand": "Deluxe",
-      "category": "Aktionen",
-      "store": "LIDL",
-      "price": 2.79,
-      "oldPrice": 3.91,
-      "unit": "Je 100 g",
-      "flyerPage": 9,
-      "tags": [
-        "Aktionen",
-        "Deluxe",
-        "Roquefort"
-      ]
-    },
-    {
       "id": 3000,
-      "name": "Formil Haltbare Vollmilch",
-      "brand": "Schärdinger",
-      "category": "Käse & Milchprodukte",
-      "store": "PENNY",
-      "price": 0.8,
-      "oldPrice": 1.12,
-      "unit": "1 liter Packung",
-      "flyerPage": 1,
-      "tags": [
-        "Käse & Milchprodukte",
-        "Formil",
-        "Haltbare",
-        "Vollmilch",
-        "Schärdinger"
-      ]
-    },
-    {
-      "id": 3001,
       "name": "Pingui",
       "brand": "Kinder",
       "category": "Aktionen",
@@ -788,11 +603,27 @@
       "price": 1.69,
       "oldPrice": 2.19,
       "unit": "120 g Packung",
-      "flyerPage": 2,
+      "flyerPage": 1,
       "tags": [
         "Aktionen",
         "Pingui",
         "Kinder"
+      ]
+    },
+    {
+      "id": 3001,
+      "name": "Happy Day",
+      "brand": "Rauch",
+      "category": "Aktionen",
+      "store": "PENNY",
+      "price": 1.89,
+      "oldPrice": 2.65,
+      "unit": "1 liter Packung",
+      "flyerPage": 2,
+      "tags": [
+        "Aktionen",
+        "Happy",
+        "Rauch"
       ]
     },
     {
@@ -829,38 +660,6 @@
     },
     {
       "id": 3004,
-      "name": "Happy Day",
-      "brand": "Rauch",
-      "category": "Aktionen",
-      "store": "PENNY",
-      "price": 1.89,
-      "oldPrice": 2.65,
-      "unit": "1 liter Packung",
-      "flyerPage": 5,
-      "tags": [
-        "Aktionen",
-        "Happy",
-        "Rauch"
-      ]
-    },
-    {
-      "id": 3005,
-      "name": "Avocado",
-      "brand": "PENNY",
-      "category": "Obst",
-      "store": "PENNY",
-      "price": 0.79,
-      "oldPrice": 1.11,
-      "unit": "Packung",
-      "flyerPage": 6,
-      "tags": [
-        "Obst",
-        "Avocado",
-        "Penny"
-      ]
-    },
-    {
-      "id": 3006,
       "name": "Cremereiniger",
       "brand": "Cif",
       "category": "Kosmetika",
@@ -868,14 +667,14 @@
       "price": 2.19,
       "oldPrice": 2.45,
       "unit": "750 ml Flasche",
-      "flyerPage": 7,
+      "flyerPage": 5,
       "tags": [
         "Kosmetika",
         "Cremereiniger"
       ]
     },
     {
-      "id": 3007,
+      "id": 3005,
       "name": "Röstgemüse 4 Jahreszeiten",
       "brand": "Iglo",
       "category": "Aktionen",
@@ -883,7 +682,7 @@
       "price": 1.99,
       "oldPrice": 2.79,
       "unit": "400 g Packung",
-      "flyerPage": 8,
+      "flyerPage": 6,
       "tags": [
         "Aktionen",
         "Röstgemüse",
@@ -892,23 +691,7 @@
       ]
     },
     {
-      "id": 3008,
-      "name": "Würzmischung",
-      "brand": "Vegeta",
-      "category": "Aktionen",
-      "store": "PENNY",
-      "price": 2.99,
-      "oldPrice": 4.79,
-      "unit": "500 g Beutel",
-      "flyerPage": 9,
-      "tags": [
-        "Aktionen",
-        "Würzmischung",
-        "Vegeta"
-      ]
-    },
-    {
-      "id": 3009,
+      "id": 3006,
       "name": "Gefüllte Lebkuchenherzen",
       "brand": "Douceur",
       "category": "Aktionen",
@@ -916,7 +699,7 @@
       "price": 2.09,
       "oldPrice": 2.99,
       "unit": "300 g Packung",
-      "flyerPage": 10,
+      "flyerPage": 7,
       "tags": [
         "Aktionen",
         "Gefüllte",
@@ -925,7 +708,7 @@
       ]
     },
     {
-      "id": 3010,
+      "id": 3007,
       "name": "Maxi King",
       "brand": "Kinder",
       "category": "Aktionen",
@@ -933,7 +716,7 @@
       "price": 1.69,
       "oldPrice": 1.99,
       "unit": "105 g Packung",
-      "flyerPage": 11,
+      "flyerPage": 8,
       "tags": [
         "Aktionen",
         "Maxi",
@@ -942,7 +725,7 @@
       ]
     },
     {
-      "id": 3011,
+      "id": 3008,
       "name": "Polardorsch",
       "brand": "Iglo",
       "category": "Tiefkühlprodukte",
@@ -950,7 +733,7 @@
       "price": 4.49,
       "oldPrice": 6.29,
       "unit": "400 g Packung",
-      "flyerPage": 12,
+      "flyerPage": 9,
       "tags": [
         "Tiefkühlprodukte",
         "Polardorsch",
@@ -958,7 +741,7 @@
       ]
     },
     {
-      "id": 3012,
+      "id": 3009,
       "name": "Festtagsschinken",
       "brand": "Radatz",
       "category": "Wurst",
@@ -966,7 +749,7 @@
       "price": 0.85,
       "oldPrice": 1.19,
       "unit": "1 kg Stück",
-      "flyerPage": 1,
+      "flyerPage": 10,
       "tags": [
         "Wurst",
         "Festtagsschinken",
@@ -974,24 +757,7 @@
       ]
     },
     {
-      "id": 3013,
-      "name": "Bourbon Whiskey",
-      "brand": "Jim Beam",
-      "category": "Aktionen",
-      "store": "PENNY",
-      "price": 11.99,
-      "oldPrice": 16.79,
-      "unit": "0,7 liter Flasche",
-      "flyerPage": 2,
-      "tags": [
-        "Aktionen",
-        "Bourbon",
-        "Whiskey",
-        "Beam"
-      ]
-    },
-    {
-      "id": 3014,
+      "id": 3010,
       "name": "Clementinen",
       "brand": "PENNY",
       "category": "Obst",
@@ -999,7 +765,7 @@
       "price": 2.49,
       "oldPrice": 3.49,
       "unit": "1,5 kg Netz",
-      "flyerPage": 3,
+      "flyerPage": 11,
       "tags": [
         "Obst",
         "Clementinen",
@@ -1007,7 +773,7 @@
       ]
     },
     {
-      "id": 3015,
+      "id": 3011,
       "name": "Mayonnaise",
       "brand": "Kuner",
       "category": "Aktionen",
@@ -1015,7 +781,7 @@
       "price": 1.69,
       "oldPrice": 2.37,
       "unit": "250 ml Tube",
-      "flyerPage": 4,
+      "flyerPage": 12,
       "tags": [
         "Aktionen",
         "Mayonnaise",
@@ -1023,7 +789,7 @@
       ]
     },
     {
-      "id": 3016,
+      "id": 3012,
       "name": "Rotkraut",
       "brand": "Iglo",
       "category": "Gemüse",
@@ -1031,7 +797,7 @@
       "price": 2.14,
       "oldPrice": 3.0,
       "unit": "600 g Packung",
-      "flyerPage": 5,
+      "flyerPage": 1,
       "tags": [
         "Gemüse",
         "Rotkraut",
@@ -1039,7 +805,7 @@
       ]
     },
     {
-      "id": 3017,
+      "id": 3013,
       "name": "Heineken",
       "brand": "Heineken",
       "category": "Aktionen",
@@ -1047,14 +813,14 @@
       "price": 0.99,
       "oldPrice": 1.39,
       "unit": "0,33 liter Flasche",
-      "flyerPage": 6,
+      "flyerPage": 2,
       "tags": [
         "Aktionen",
         "Heineken"
       ]
     },
     {
-      "id": 3018,
+      "id": 3014,
       "name": "Belgische Meeresfrüchte",
       "brand": "Best Moments",
       "category": "Aktionen",
@@ -1062,7 +828,7 @@
       "price": 2.99,
       "oldPrice": 3.79,
       "unit": "250 g Packung",
-      "flyerPage": 7,
+      "flyerPage": 3,
       "tags": [
         "Aktionen",
         "Belgische",
@@ -1072,23 +838,7 @@
       ]
     },
     {
-      "id": 3019,
-      "name": "Schokolade",
-      "brand": "Schogetten",
-      "category": "Aktionen",
-      "store": "PENNY",
-      "price": 0.99,
-      "oldPrice": 1.39,
-      "unit": "100 g Tafel",
-      "flyerPage": 8,
-      "tags": [
-        "Aktionen",
-        "Schokolade",
-        "Schogetten"
-      ]
-    },
-    {
-      "id": 3020,
+      "id": 3015,
       "name": "Polardorsch",
       "brand": "Iglo",
       "category": "Tiefkühlprodukte",
@@ -1096,7 +846,7 @@
       "price": 4.49,
       "oldPrice": 6.29,
       "unit": "400 g Packung",
-      "flyerPage": 9,
+      "flyerPage": 4,
       "tags": [
         "Tiefkühlprodukte",
         "Polardorsch",
@@ -1104,7 +854,7 @@
       ]
     },
     {
-      "id": 3021,
+      "id": 3016,
       "name": "Früchtegarten-Tee",
       "brand": "Teekanne",
       "category": "Aktionen",
@@ -1112,7 +862,7 @@
       "price": 2.49,
       "oldPrice": 3.49,
       "unit": "20 Teebeutel Packung",
-      "flyerPage": 10,
+      "flyerPage": 5,
       "tags": [
         "Aktionen",
         "Früchtegarten",
@@ -1120,7 +870,7 @@
       ]
     },
     {
-      "id": 3022,
+      "id": 3017,
       "name": "Polardorsch",
       "brand": "Iglo",
       "category": "Tiefkühlprodukte",
@@ -1128,7 +878,7 @@
       "price": 2.99,
       "oldPrice": 4.19,
       "unit": "300 g Packung",
-      "flyerPage": 11,
+      "flyerPage": 6,
       "tags": [
         "Tiefkühlprodukte",
         "Polardorsch",
@@ -1136,7 +886,7 @@
       ]
     },
     {
-      "id": 3023,
+      "id": 3018,
       "name": "Creamy Blue",
       "brand": "Castello",
       "category": "Aktionen",
@@ -1144,7 +894,7 @@
       "price": 2.59,
       "oldPrice": 3.63,
       "unit": "150 g Stück",
-      "flyerPage": 12,
+      "flyerPage": 7,
       "tags": [
         "Aktionen",
         "Creamy",
@@ -1153,7 +903,7 @@
       ]
     },
     {
-      "id": 3024,
+      "id": 3019,
       "name": "Früchtegarten-Tee",
       "brand": "Teekanne",
       "category": "Aktionen",
@@ -1161,7 +911,7 @@
       "price": 2.49,
       "oldPrice": 3.49,
       "unit": "20 Teebeutel Packung",
-      "flyerPage": 1,
+      "flyerPage": 8,
       "tags": [
         "Aktionen",
         "Früchtegarten",
@@ -1169,7 +919,7 @@
       ]
     },
     {
-      "id": 3025,
+      "id": 3020,
       "name": "Milchschnitte",
       "brand": "Kinder",
       "category": "Käse & Milchprodukte",
@@ -1177,7 +927,7 @@
       "price": 1.69,
       "oldPrice": 2.19,
       "unit": "140 g Packung",
-      "flyerPage": 2,
+      "flyerPage": 9,
       "tags": [
         "Käse & Milchprodukte",
         "Milchschnitte",
@@ -1185,7 +935,7 @@
       ]
     },
     {
-      "id": 3026,
+      "id": 3021,
       "name": "Trüffelpralinen",
       "brand": "Best Moments",
       "category": "Aktionen",
@@ -1193,7 +943,7 @@
       "price": 3.29,
       "oldPrice": 3.99,
       "unit": "200 g Karton",
-      "flyerPage": 3,
+      "flyerPage": 10,
       "tags": [
         "Aktionen",
         "Trüffelpralinen",
@@ -1202,7 +952,7 @@
       ]
     },
     {
-      "id": 3027,
+      "id": 3022,
       "name": "Sauvignon Blanc",
       "brand": "Erzherzog Johann",
       "category": "Aktionen",
@@ -1210,7 +960,7 @@
       "price": 4.99,
       "oldPrice": 6.99,
       "unit": "0,75 liter Flasche",
-      "flyerPage": 4,
+      "flyerPage": 11,
       "tags": [
         "Aktionen",
         "Sauvignon",
@@ -1220,7 +970,7 @@
       ]
     },
     {
-      "id": 3028,
+      "id": 3023,
       "name": "Gelber Muskateller",
       "brand": "Erzherzog Johann",
       "category": "Aktionen",
@@ -1228,7 +978,7 @@
       "price": 4.99,
       "oldPrice": 6.99,
       "unit": "0,75 liter Flasche",
-      "flyerPage": 5,
+      "flyerPage": 12,
       "tags": [
         "Aktionen",
         "Gelber",
@@ -1238,7 +988,7 @@
       ]
     },
     {
-      "id": 3029,
+      "id": 3024,
       "name": "Mein Welschriesling",
       "brand": "Meine Weine",
       "category": "Aktionen",
@@ -1246,7 +996,7 @@
       "price": 2.66,
       "oldPrice": 3.72,
       "unit": "0,75 liter Flasche",
-      "flyerPage": 6,
+      "flyerPage": 1,
       "tags": [
         "Aktionen",
         "Mein",
@@ -1256,475 +1006,88 @@
       ]
     },
     {
+      "id": 3025,
+      "name": "Muskateller",
+      "brand": "Die Weinmacher",
+      "category": "Aktionen",
+      "store": "PENNY",
+      "price": 3.99,
+      "oldPrice": 5.59,
+      "unit": "0,75 liter Flasche",
+      "flyerPage": 2,
+      "tags": [
+        "Aktionen",
+        "Muskateller",
+        "Weinmacher"
+      ]
+    },
+    {
+      "id": 3026,
+      "name": "Kartoffelteig",
+      "brand": "Gabelkönig",
+      "category": "Gemüse",
+      "store": "PENNY",
+      "price": 2.69,
+      "oldPrice": 3.77,
+      "unit": "500 g Packung",
+      "flyerPage": 3,
+      "tags": [
+        "Gemüse",
+        "Kartoffelteig",
+        "Gabelkönig"
+      ]
+    },
+    {
+      "id": 3027,
+      "name": "Duftstecker",
+      "brand": "Glade",
+      "category": "Aktionen",
+      "store": "PENNY",
+      "price": 4.95,
+      "oldPrice": 6.93,
+      "unit": "20 ml Stück",
+      "flyerPage": 4,
+      "tags": [
+        "Aktionen",
+        "Duftstecker",
+        "Glade"
+      ]
+    },
+    {
+      "id": 3028,
+      "name": "Eier aus Freilandhaltung",
+      "brand": "Ich bin Österreich",
+      "category": "Aktionen",
+      "store": "PENNY",
+      "price": 2.49,
+      "oldPrice": 3.49,
+      "unit": "Packung",
+      "flyerPage": 5,
+      "tags": [
+        "Aktionen",
+        "Eier",
+        "Freilandhaltung",
+        "Österreich"
+      ]
+    },
+    {
+      "id": 3029,
+      "name": "Butter",
+      "brand": "Heidi",
+      "category": "Käse & Milchprodukte",
+      "store": "PENNY",
+      "price": 1.19,
+      "oldPrice": 1.67,
+      "unit": "250 g Packung",
+      "flyerPage": 6,
+      "tags": [
+        "Käse & Milchprodukte",
+        "Butter",
+        "Heidi"
+      ]
+    },
+    {
       "id": 4000,
-      "name": "Damen-Grobstrick-Cardigan",
-      "brand": "UP2FASHION WOMEN",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 9.99,
-      "oldPrice": 13.99,
-      "unit": "per Stück",
-      "flyerPage": 1,
-      "tags": [
-        "Aktionen",
-        "Damen",
-        "Grobstrick",
-        "Cardigan",
-        "Fashion",
-        "Women"
-      ]
-    },
-    {
-      "id": 4001,
-      "name": "Herren-Thermojeans",
-      "brand": "UP2FASHION MEN",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 12.99,
-      "oldPrice": 18.19,
-      "unit": "per Stück",
-      "flyerPage": 2,
-      "tags": [
-        "Aktionen",
-        "Herren",
-        "Thermojeans",
-        "Fashion"
-      ]
-    },
-    {
-      "id": 4002,
-      "name": "Damen-/Herren-Lammfellhausschuhe",
-      "brand": "UP2FASHION EXCLUSIVE",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 16.99,
-      "oldPrice": 23.79,
-      "unit": "Packung",
-      "flyerPage": 3,
-      "tags": [
-        "Aktionen",
-        "Damen",
-        "Herren",
-        "Lammfellhausschuhe",
-        "Fashion",
-        "Exclusive"
-      ]
-    },
-    {
-      "id": 4003,
-      "name": "Lammfellboots",
-      "brand": "UP2FASHION EXCLUSIVE",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 24.99,
-      "oldPrice": 34.99,
-      "unit": "Packung",
-      "flyerPage": 4,
-      "tags": [
-        "Aktionen",
-        "Lammfellboots",
-        "Fashion",
-        "Exclusive"
-      ]
-    },
-    {
-      "id": 4004,
-      "name": "Herren-Joggpants",
-      "brand": "UP2FASHION MEN",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 9.99,
-      "oldPrice": 13.99,
-      "unit": "per Stück",
-      "flyerPage": 5,
-      "tags": [
-        "Aktionen",
-        "Herren",
-        "Joggpants",
-        "Fashion"
-      ]
-    },
-    {
-      "id": 4005,
-      "name": "Kinder-Sweathose",
-      "brand": "LILY & DAN",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 2.99,
-      "oldPrice": 4.19,
-      "unit": "per Stück",
-      "flyerPage": 6,
-      "tags": [
-        "Aktionen",
-        "Kinder",
-        "Sweathose",
-        "Lily"
-      ]
-    },
-    {
-      "id": 4006,
-      "name": "Damen-Slips",
-      "brand": "UP2FASHION WOMEN",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 5.99,
-      "oldPrice": 8.39,
-      "unit": "per Packung",
-      "flyerPage": 7,
-      "tags": [
-        "Aktionen",
-        "Damen",
-        "Slips",
-        "Fashion",
-        "Women"
-      ]
-    },
-    {
-      "id": 4007,
-      "name": "Kinder-Winter-Strumpfhose",
-      "brand": "LILY & DAN",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 3.49,
-      "oldPrice": 4.89,
-      "unit": "per Packung",
-      "flyerPage": 8,
-      "tags": [
-        "Aktionen",
-        "Kinder",
-        "Winter",
-        "Strumpfhose",
-        "Lily"
-      ]
-    },
-    {
-      "id": 4008,
-      "name": "Herren-Flanell-Hemd",
-      "brand": "UP2FASHION MEN",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 7.99,
-      "oldPrice": 11.19,
-      "unit": "per Stück",
-      "flyerPage": 9,
-      "tags": [
-        "Aktionen",
-        "Herren",
-        "Flanell",
-        "Hemd",
-        "Fashion"
-      ]
-    },
-    {
-      "id": 4009,
-      "name": "Herren-Unterhose, lang",
-      "brand": "UP2FASHION MEN",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 9.99,
-      "oldPrice": 13.99,
-      "unit": "per Packung",
-      "flyerPage": 10,
-      "tags": [
-        "Aktionen",
-        "Herren",
-        "Unterhose",
-        "Lang",
-        "Fashion"
-      ]
-    },
-    {
-      "id": 4010,
-      "name": "Kinkade/Secret Puzzle",
-      "brand": "SCHMIDT",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 3.99,
-      "oldPrice": 5.59,
-      "unit": "per Stück",
-      "flyerPage": 11,
-      "tags": [
-        "Aktionen",
-        "Kinkade",
-        "Secret",
-        "Puzzle",
-        "Schmidt"
-      ]
-    },
-    {
-      "id": 4011,
-      "name": "Mutmach-Bücher/-Karten",
-      "brand": "HOFER",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 2.99,
-      "oldPrice": 4.19,
-      "unit": "per Stück",
-      "flyerPage": 12,
-      "tags": [
-        "Aktionen",
-        "Mutmach",
-        "Bücher",
-        "Karten",
-        "Hofer"
-      ]
-    },
-    {
-      "id": 4012,
-      "name": "Soundbuch",
-      "brand": "HOFER",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 3.99,
-      "oldPrice": 5.59,
-      "unit": "per Stück",
-      "flyerPage": 13,
-      "tags": [
-        "Aktionen",
-        "Soundbuch",
-        "Hofer"
-      ]
-    },
-    {
-      "id": 4013,
-      "name": "EXIT Spiele",
-      "brand": "KOSMOS",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 7.99,
-      "oldPrice": 11.19,
-      "unit": "per Stück",
-      "flyerPage": 14,
-      "tags": [
-        "Aktionen",
-        "Exit",
-        "Spiele",
-        "Kosmos"
-      ]
-    },
-    {
-      "id": 4014,
-      "name": "Plüsch-Rucksack",
-      "brand": "POKÉMON",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 9.99,
-      "oldPrice": 13.99,
-      "unit": "per Stück",
-      "flyerPage": 15,
-      "tags": [
-        "Aktionen",
-        "Plüsch",
-        "Rucksack"
-      ]
-    },
-    {
-      "id": 4015,
-      "name": "POP!-Figuren",
-      "brand": "FUNKO",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 7.99,
-      "oldPrice": 11.19,
-      "unit": "per Stück",
-      "flyerPage": 16,
-      "tags": [
-        "Aktionen",
-        "Figuren",
-        "Funko"
-      ]
-    },
-    {
-      "id": 4016,
-      "name": "Wimmelbuch",
-      "brand": "HOFER",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 2.49,
-      "oldPrice": 3.49,
-      "unit": "per Stück",
-      "flyerPage": 1,
-      "tags": [
-        "Aktionen",
-        "Wimmelbuch",
-        "Hofer"
-      ]
-    },
-    {
-      "id": 4017,
-      "name": "\"Was ist was?\" Wissensbuch",
-      "brand": "HOFER",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 2.49,
-      "oldPrice": 3.49,
-      "unit": "per Stück",
-      "flyerPage": 2,
-      "tags": [
-        "Aktionen",
-        "Wissensbuch",
-        "Hofer"
-      ]
-    },
-    {
-      "id": 4018,
-      "name": "Mitnehm-/Knautsch-Soundbücher",
-      "brand": "HOFER",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 2.99,
-      "oldPrice": 4.19,
-      "unit": "per Stück",
-      "flyerPage": 3,
-      "tags": [
-        "Aktionen",
-        "Mitnehm",
-        "Knautsch",
-        "Soundbücher",
-        "Hofer"
-      ]
-    },
-    {
-      "id": 4019,
-      "name": "Weihnachts-Sortiment",
-      "brand": "MATTEL",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 3.49,
-      "oldPrice": 4.89,
-      "unit": "per Stück",
-      "flyerPage": 4,
-      "tags": [
-        "Aktionen",
-        "Weihnachts",
-        "Sortiment",
-        "Mattel"
-      ]
-    },
-    {
-      "id": 4020,
-      "name": "Keramik-Küchen-Accessoires",
-      "brand": "CROFTON",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 4.99,
-      "oldPrice": 6.99,
-      "unit": "per Stück",
-      "flyerPage": 5,
-      "tags": [
-        "Aktionen",
-        "Keramik",
-        "Küchen",
-        "Accessoires",
-        "Crofton"
-      ]
-    },
-    {
-      "id": 4021,
-      "name": "Mini-Waffeleisen",
-      "brand": "AMBIANO",
-      "category": "Tiefkühlprodukte",
-      "store": "HOFER",
-      "price": 5.99,
-      "oldPrice": 8.39,
-      "unit": "per Stück",
-      "flyerPage": 6,
-      "tags": [
-        "Tiefkühlprodukte",
-        "Mini",
-        "Waffeleisen",
-        "Ambiano"
-      ]
-    },
-    {
-      "id": 4022,
-      "name": "Premium Küchenmesser",
-      "brand": "GEHRING",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 24.99,
-      "oldPrice": 34.99,
-      "unit": "per Stück",
-      "flyerPage": 7,
-      "tags": [
-        "Aktionen",
-        "Premium",
-        "Küchenmesser",
-        "Gehring"
-      ]
-    },
-    {
-      "id": 4023,
-      "name": "Thermo Gläser",
-      "brand": "CROFTON",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 3.99,
-      "oldPrice": 5.59,
-      "unit": "per Stück",
-      "flyerPage": 8,
-      "tags": [
-        "Aktionen",
-        "Thermo",
-        "Gläser",
-        "Crofton"
-      ]
-    },
-    {
-      "id": 4024,
-      "name": "Keks-/Kaffee-/Teedose",
-      "brand": "CROFTON",
-      "category": "Kaffee & Getränke",
-      "store": "HOFER",
-      "price": 3.99,
-      "oldPrice": 5.59,
-      "unit": "per Stück",
-      "flyerPage": 9,
-      "tags": [
-        "Kaffee & Getränke",
-        "Keks",
-        "Kaffee",
-        "Teedose",
-        "Crofton"
-      ]
-    },
-    {
-      "id": 4025,
-      "name": "Raclette-Grill/Fondue",
-      "brand": "AMBIANO",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 14.99,
-      "oldPrice": 20.99,
-      "unit": "per Stück",
-      "flyerPage": 10,
-      "tags": [
-        "Aktionen",
-        "Raclette",
-        "Grill",
-        "Fondue",
-        "Ambiano"
-      ]
-    },
-    {
-      "id": 4026,
-      "name": "Edelstahl Bräter",
-      "brand": "CROFTON",
-      "category": "Aktionen",
-      "store": "HOFER",
-      "price": 29.99,
-      "oldPrice": 41.99,
-      "unit": "per Stück",
-      "flyerPage": 11,
-      "tags": [
-        "Aktionen",
-        "Edelstahl",
-        "Bräter",
-        "Crofton"
-      ]
-    },
-    {
-      "id": 4027,
       "name": "Grüner Veltliner Smaragd",
       "brand": "DOMÄNE WACHAU",
       "category": "Aktionen",
@@ -1732,7 +1095,7 @@
       "price": 10.99,
       "oldPrice": 15.39,
       "unit": "Packung",
-      "flyerPage": 12,
+      "flyerPage": 1,
       "tags": [
         "Aktionen",
         "Grüner",
@@ -1743,7 +1106,7 @@
       ]
     },
     {
-      "id": 4028,
+      "id": 4001,
       "name": "Neujahrsbier",
       "brand": "HOFER",
       "category": "Kaffee & Getränke",
@@ -1751,7 +1114,7 @@
       "price": 24.99,
       "oldPrice": 34.99,
       "unit": "Packung",
-      "flyerPage": 13,
+      "flyerPage": 2,
       "tags": [
         "Kaffee & Getränke",
         "Neujahrsbier",
@@ -1759,7 +1122,7 @@
       ]
     },
     {
-      "id": 4029,
+      "id": 4002,
       "name": "Beerenauslese",
       "brand": "FLAT LAKE",
       "category": "Aktionen",
@@ -1767,7 +1130,7 @@
       "price": 5.79,
       "oldPrice": 8.11,
       "unit": "Packung",
-      "flyerPage": 14,
+      "flyerPage": 3,
       "tags": [
         "Aktionen",
         "Beerenauslese",
@@ -1776,7 +1139,7 @@
       ]
     },
     {
-      "id": 4030,
+      "id": 4003,
       "name": "IT Prosecco Spumante DOC",
       "brand": "COSTELLORE",
       "category": "Aktionen",
@@ -1784,7 +1147,7 @@
       "price": 6.99,
       "oldPrice": 9.79,
       "unit": "Packung",
-      "flyerPage": 15,
+      "flyerPage": 4,
       "tags": [
         "Aktionen",
         "Prosecco",
@@ -1793,7 +1156,7 @@
       ]
     },
     {
-      "id": 4031,
+      "id": 4004,
       "name": "Carta Dry",
       "brand": "FREIXENET",
       "category": "Aktionen",
@@ -1801,7 +1164,7 @@
       "price": 4.99,
       "oldPrice": 6.99,
       "unit": "Packung",
-      "flyerPage": 16,
+      "flyerPage": 5,
       "tags": [
         "Aktionen",
         "Carta",
@@ -1809,7 +1172,7 @@
       ]
     },
     {
-      "id": 4032,
+      "id": 4005,
       "name": "Sekt mit Blattgold",
       "brand": "HOFER",
       "category": "Aktionen",
@@ -1817,7 +1180,7 @@
       "price": 4.99,
       "oldPrice": 6.99,
       "unit": "Packung",
-      "flyerPage": 1,
+      "flyerPage": 6,
       "tags": [
         "Aktionen",
         "Sekt",
@@ -1826,7 +1189,7 @@
       ]
     },
     {
-      "id": 4033,
+      "id": 4006,
       "name": "BIO-Traubensecco alkoholfrei",
       "brand": "HOFER",
       "category": "Obst",
@@ -1834,7 +1197,7 @@
       "price": 4.99,
       "oldPrice": 6.99,
       "unit": "Packung",
-      "flyerPage": 2,
+      "flyerPage": 7,
       "tags": [
         "Obst",
         "Traubensecco",
@@ -1843,7 +1206,7 @@
       ]
     },
     {
-      "id": 4034,
+      "id": 4007,
       "name": "Gurktaler Milder Alpenkräuter",
       "brand": "HOFER",
       "category": "Aktionen",
@@ -1851,7 +1214,7 @@
       "price": 8.99,
       "oldPrice": 12.59,
       "unit": "Packung",
-      "flyerPage": 3,
+      "flyerPage": 8,
       "tags": [
         "Aktionen",
         "Gurktaler",
@@ -1861,7 +1224,7 @@
       ]
     },
     {
-      "id": 4035,
+      "id": 4008,
       "name": "Creation Sekt, Weiß",
       "brand": "HOFER",
       "category": "Aktionen",
@@ -1869,7 +1232,7 @@
       "price": 6.99,
       "oldPrice": 9.79,
       "unit": "Packung",
-      "flyerPage": 4,
+      "flyerPage": 9,
       "tags": [
         "Aktionen",
         "Creation",
@@ -1879,7 +1242,7 @@
       ]
     },
     {
-      "id": 4036,
+      "id": 4009,
       "name": "Creation Sekt, Rosé",
       "brand": "HOFER",
       "category": "Aktionen",
@@ -1887,7 +1250,7 @@
       "price": 6.99,
       "oldPrice": 9.79,
       "unit": "Packung",
-      "flyerPage": 5,
+      "flyerPage": 10,
       "tags": [
         "Aktionen",
         "Creation",
@@ -1896,7 +1259,358 @@
       ]
     },
     {
-      "id": 4037,
+      "id": 4010,
+      "name": "Damen-Grobstrick-Cardigan",
+      "brand": "UP2FASHION WOMEN",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 13.99,
+      "unit": "per Stück",
+      "flyerPage": 11,
+      "tags": [
+        "Aktionen",
+        "Damen",
+        "Grobstrick",
+        "Cardigan",
+        "Fashion",
+        "Women"
+      ]
+    },
+    {
+      "id": 4011,
+      "name": "Herren-Thermojeans",
+      "brand": "UP2FASHION MEN",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 12.99,
+      "oldPrice": 18.19,
+      "unit": "per Stück",
+      "flyerPage": 12,
+      "tags": [
+        "Aktionen",
+        "Herren",
+        "Thermojeans",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4012,
+      "name": "Damen-/Herren-Lammfellhausschuhe",
+      "brand": "UP2FASHION EXCLUSIVE",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 16.99,
+      "oldPrice": 23.79,
+      "unit": "Packung",
+      "flyerPage": 13,
+      "tags": [
+        "Aktionen",
+        "Damen",
+        "Herren",
+        "Lammfellhausschuhe",
+        "Fashion",
+        "Exclusive"
+      ]
+    },
+    {
+      "id": 4013,
+      "name": "Lammfellboots",
+      "brand": "UP2FASHION EXCLUSIVE",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 24.99,
+      "oldPrice": 34.99,
+      "unit": "Packung",
+      "flyerPage": 14,
+      "tags": [
+        "Aktionen",
+        "Lammfellboots",
+        "Fashion",
+        "Exclusive"
+      ]
+    },
+    {
+      "id": 4014,
+      "name": "Herren-Joggpants",
+      "brand": "UP2FASHION MEN",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 13.99,
+      "unit": "per Stück",
+      "flyerPage": 15,
+      "tags": [
+        "Aktionen",
+        "Herren",
+        "Joggpants",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4015,
+      "name": "Kinder-Sweathose",
+      "brand": "LILY & DAN",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 2.99,
+      "oldPrice": 4.19,
+      "unit": "per Stück",
+      "flyerPage": 16,
+      "tags": [
+        "Aktionen",
+        "Kinder",
+        "Sweathose",
+        "Lily"
+      ]
+    },
+    {
+      "id": 4016,
+      "name": "Damen-Slips",
+      "brand": "UP2FASHION WOMEN",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 5.99,
+      "oldPrice": 8.39,
+      "unit": "per Packung",
+      "flyerPage": 1,
+      "tags": [
+        "Aktionen",
+        "Damen",
+        "Slips",
+        "Fashion",
+        "Women"
+      ]
+    },
+    {
+      "id": 4017,
+      "name": "Kinder-Winter-Strumpfhose",
+      "brand": "LILY & DAN",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 3.49,
+      "oldPrice": 4.89,
+      "unit": "per Packung",
+      "flyerPage": 2,
+      "tags": [
+        "Aktionen",
+        "Kinder",
+        "Winter",
+        "Strumpfhose",
+        "Lily"
+      ]
+    },
+    {
+      "id": 4018,
+      "name": "Herren-Flanell-Hemd",
+      "brand": "UP2FASHION MEN",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 7.99,
+      "oldPrice": 11.19,
+      "unit": "per Stück",
+      "flyerPage": 3,
+      "tags": [
+        "Aktionen",
+        "Herren",
+        "Flanell",
+        "Hemd",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4019,
+      "name": "Herren-Unterhose, lang",
+      "brand": "UP2FASHION MEN",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 13.99,
+      "unit": "per Packung",
+      "flyerPage": 4,
+      "tags": [
+        "Aktionen",
+        "Herren",
+        "Unterhose",
+        "Lang",
+        "Fashion"
+      ]
+    },
+    {
+      "id": 4020,
+      "name": "Original",
+      "brand": "DESPERADOS",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 1.29,
+      "oldPrice": 1.81,
+      "unit": "Packung",
+      "flyerPage": 5,
+      "tags": [
+        "Aktionen",
+        "Original",
+        "Desperados"
+      ]
+    },
+    {
+      "id": 4021,
+      "name": "Vivo Frizzante",
+      "brand": "MIONETTO",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 4.99,
+      "oldPrice": 6.99,
+      "unit": "Packung",
+      "flyerPage": 6,
+      "tags": [
+        "Aktionen",
+        "Vivo",
+        "Frizzante",
+        "Mionetto"
+      ]
+    },
+    {
+      "id": 4022,
+      "name": "Blütenmuskateller",
+      "brand": "HOFER",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 4.99,
+      "oldPrice": 6.99,
+      "unit": "Packung",
+      "flyerPage": 7,
+      "tags": [
+        "Aktionen",
+        "Blütenmuskateller",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4023,
+      "name": "William Lawson´s Blended Scotch Whisky",
+      "brand": "HOFER",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 9.99,
+      "oldPrice": 13.99,
+      "unit": "Packung",
+      "flyerPage": 8,
+      "tags": [
+        "Aktionen",
+        "William",
+        "Lawson",
+        "Blended",
+        "Scotch",
+        "Whisky"
+      ]
+    },
+    {
+      "id": 4024,
+      "name": "Aperitif, Fiero",
+      "brand": "MARTINI",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 8.99,
+      "oldPrice": 12.59,
+      "unit": "Packung",
+      "flyerPage": 9,
+      "tags": [
+        "Aktionen",
+        "Aperitif",
+        "Fiero",
+        "Martini"
+      ]
+    },
+    {
+      "id": 4025,
+      "name": "Frizzante, Rosé",
+      "brand": "JOHANN KATTUS",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 4.99,
+      "oldPrice": 6.99,
+      "unit": "Packung",
+      "flyerPage": 10,
+      "tags": [
+        "Aktionen",
+        "Frizzante",
+        "Johann",
+        "Kattus"
+      ]
+    },
+    {
+      "id": 4026,
+      "name": "Schlumberger Sekt, Ice Rosé",
+      "brand": "HOFER",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 7.89,
+      "oldPrice": 11.05,
+      "unit": "Packung",
+      "flyerPage": 11,
+      "tags": [
+        "Aktionen",
+        "Schlumberger",
+        "Sekt",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4027,
+      "name": "Schlumberger Sekt, Ice White",
+      "brand": "HOFER",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 7.89,
+      "oldPrice": 11.05,
+      "unit": "Packung",
+      "flyerPage": 12,
+      "tags": [
+        "Aktionen",
+        "Schlumberger",
+        "Sekt",
+        "White",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4028,
+      "name": "Schlumberger Sekt, Brut",
+      "brand": "HOFER",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 7.89,
+      "oldPrice": 11.05,
+      "unit": "Packung",
+      "flyerPage": 13,
+      "tags": [
+        "Aktionen",
+        "Schlumberger",
+        "Sekt",
+        "Brut",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4029,
+      "name": "Berliner Luft, Pfefferminz",
+      "brand": "HOFER",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 7.99,
+      "oldPrice": 11.19,
+      "unit": "Packung",
+      "flyerPage": 14,
+      "tags": [
+        "Aktionen",
+        "Berliner",
+        "Luft",
+        "Pfefferminz",
+        "Hofer"
+      ]
+    },
+    {
+      "id": 4030,
       "name": "Kinder-Hose",
       "brand": "L&D",
       "category": "Aktionen",
@@ -1904,7 +1618,7 @@
       "price": 5.99,
       "oldPrice": 8.39,
       "unit": "per Stück",
-      "flyerPage": 6,
+      "flyerPage": 15,
       "tags": [
         "Aktionen",
         "Kinder",
@@ -1912,7 +1626,7 @@
       ]
     },
     {
-      "id": 4038,
+      "id": 4031,
       "name": "Damen-Flanell-Pyjama",
       "brand": "UP2FASHION WOMEN",
       "category": "Aktionen",
@@ -1920,7 +1634,7 @@
       "price": 11.99,
       "oldPrice": 16.79,
       "unit": "per Stück",
-      "flyerPage": 7,
+      "flyerPage": 16,
       "tags": [
         "Aktionen",
         "Damen",
@@ -1931,7 +1645,7 @@
       ]
     },
     {
-      "id": 4039,
+      "id": 4032,
       "name": "Herren-Winter-Pyjama",
       "brand": "UP2FASHION MEN",
       "category": "Aktionen",
@@ -1939,7 +1653,7 @@
       "price": 9.99,
       "oldPrice": 13.99,
       "unit": "Packung",
-      "flyerPage": 8,
+      "flyerPage": 1,
       "tags": [
         "Aktionen",
         "Herren",
@@ -1949,7 +1663,7 @@
       ]
     },
     {
-      "id": 4040,
+      "id": 4033,
       "name": "Damen-/Herren-Sweatshirt/Hoodie",
       "brand": "UP2FASHION",
       "category": "Aktionen",
@@ -1957,7 +1671,7 @@
       "price": 9.99,
       "oldPrice": 13.99,
       "unit": "per Stück",
-      "flyerPage": 9,
+      "flyerPage": 2,
       "tags": [
         "Aktionen",
         "Damen",
@@ -1968,7 +1682,7 @@
       ]
     },
     {
-      "id": 4041,
+      "id": 4034,
       "name": "Kinder-Anti-Rutsch-Socken",
       "brand": "L&D",
       "category": "Aktionen",
@@ -1976,7 +1690,7 @@
       "price": 1.49,
       "oldPrice": 2.09,
       "unit": "per Packung",
-      "flyerPage": 10,
+      "flyerPage": 3,
       "tags": [
         "Aktionen",
         "Kinder",
@@ -1986,7 +1700,7 @@
       ]
     },
     {
-      "id": 4042,
+      "id": 4035,
       "name": "Herren-Pyjama mit Flanellhose",
       "brand": "UP2FASHION MEN",
       "category": "Aktionen",
@@ -1994,7 +1708,7 @@
       "price": 5.99,
       "oldPrice": 8.39,
       "unit": "per Stück",
-      "flyerPage": 11,
+      "flyerPage": 4,
       "tags": [
         "Aktionen",
         "Herren",
@@ -2004,7 +1718,7 @@
       ]
     },
     {
-      "id": 4043,
+      "id": 4036,
       "name": "Damen-/Herren-Filzpantoffeln",
       "brand": "UP2FASHION BASICS",
       "category": "Aktionen",
@@ -2012,7 +1726,7 @@
       "price": 7.99,
       "oldPrice": 11.19,
       "unit": "Packung",
-      "flyerPage": 12,
+      "flyerPage": 5,
       "tags": [
         "Aktionen",
         "Damen",
@@ -2023,7 +1737,7 @@
       ]
     },
     {
-      "id": 4044,
+      "id": 4037,
       "name": "Damen-Stiefel, gefüttert",
       "brand": "UP2FASHION WOMEN",
       "category": "Aktionen",
@@ -2031,7 +1745,7 @@
       "price": 19.99,
       "oldPrice": 27.99,
       "unit": "Packung",
-      "flyerPage": 13,
+      "flyerPage": 6,
       "tags": [
         "Aktionen",
         "Damen",
@@ -2042,7 +1756,7 @@
       ]
     },
     {
-      "id": 4045,
+      "id": 4038,
       "name": "Traktor Lindner + Schwader",
       "brand": "JAMARA",
       "category": "Aktionen",
@@ -2050,7 +1764,7 @@
       "price": 79.99,
       "oldPrice": 111.99,
       "unit": "per Stück",
-      "flyerPage": 14,
+      "flyerPage": 7,
       "tags": [
         "Aktionen",
         "Traktor",
@@ -2060,7 +1774,7 @@
       ]
     },
     {
-      "id": 4046,
+      "id": 4039,
       "name": "Ergometer EM8000",
       "brand": "CHRISTOPEIT",
       "category": "Aktionen",
@@ -2068,7 +1782,7 @@
       "price": 399.0,
       "oldPrice": 558.6,
       "unit": "per Stück",
-      "flyerPage": 15,
+      "flyerPage": 8,
       "tags": [
         "Aktionen",
         "Ergometer",
@@ -2076,7 +1790,7 @@
       ]
     },
     {
-      "id": 4047,
+      "id": 4040,
       "name": "Laufband 2in1, Holzoptik",
       "brand": "CHRISTOPEIT",
       "category": "Aktionen",
@@ -2084,7 +1798,7 @@
       "price": 439.0,
       "oldPrice": 614.6,
       "unit": "per Stück",
-      "flyerPage": 4,
+      "flyerPage": 9,
       "tags": [
         "Aktionen",
         "Laufband",
@@ -2093,7 +1807,7 @@
       ]
     },
     {
-      "id": 4048,
+      "id": 4041,
       "name": "Kraftstation SP 2000",
       "brand": "CHRISTOPEIT",
       "category": "Aktionen",
@@ -2101,7 +1815,7 @@
       "price": 439.0,
       "oldPrice": 614.6,
       "unit": "per Stück",
-      "flyerPage": 5,
+      "flyerPage": 10,
       "tags": [
         "Aktionen",
         "Kraftstation",
@@ -2109,7 +1823,7 @@
       ]
     },
     {
-      "id": 4049,
+      "id": 4042,
       "name": "Laufband TM 4500 S",
       "brand": "CHRISTOPEIT",
       "category": "Aktionen",
@@ -2117,7 +1831,7 @@
       "price": 649.0,
       "oldPrice": 908.6,
       "unit": "per Stück",
-      "flyerPage": 6,
+      "flyerPage": 11,
       "tags": [
         "Aktionen",
         "Laufband",
@@ -2125,7 +1839,7 @@
       ]
     },
     {
-      "id": 4050,
+      "id": 4043,
       "name": "Ride-on Mercedes-Benz SL 400 12 V schwarz",
       "brand": "JAMARA",
       "category": "Aktionen",
@@ -2133,7 +1847,7 @@
       "price": 149.0,
       "oldPrice": 208.6,
       "unit": "per Stück",
-      "flyerPage": 7,
+      "flyerPage": 12,
       "tags": [
         "Aktionen",
         "Ride",
@@ -2144,7 +1858,7 @@
       ]
     },
     {
-      "id": 4051,
+      "id": 4044,
       "name": "Ride-on Mercedes-Benz SL 400 12 V Pink",
       "brand": "JAMARA",
       "category": "Aktionen",
@@ -2152,7 +1866,7 @@
       "price": 139.0,
       "oldPrice": 194.6,
       "unit": "per Stück",
-      "flyerPage": 8,
+      "flyerPage": 13,
       "tags": [
         "Aktionen",
         "Ride",
@@ -2163,7 +1877,7 @@
       ]
     },
     {
-      "id": 4052,
+      "id": 4045,
       "name": "Diesel Generator DHY8600SE-T D",
       "brand": "HYUNDAI",
       "category": "Aktionen",
@@ -2171,7 +1885,7 @@
       "price": 1499.0,
       "oldPrice": 2098.6,
       "unit": "per Stück",
-      "flyerPage": 9,
+      "flyerPage": 14,
       "tags": [
         "Aktionen",
         "Diesel",
@@ -2180,7 +1894,7 @@
       ]
     },
     {
-      "id": 4053,
+      "id": 4046,
       "name": "Wasserrudergerät Colorado",
       "brand": "CHRISTOPEIT",
       "category": "Kaffee & Getränke",
@@ -2188,7 +1902,7 @@
       "price": 449.0,
       "oldPrice": 628.6,
       "unit": "per Stück",
-      "flyerPage": 10,
+      "flyerPage": 15,
       "tags": [
         "Kaffee & Getränke",
         "Wasserrudergerät",
@@ -2197,7 +1911,7 @@
       ]
     },
     {
-      "id": 4054,
+      "id": 4047,
       "name": "Schwerlast-Eckregal 180 x 70 x 40 cm schwarz Premium MZEL6",
       "brand": "MONZANA",
       "category": "Aktionen",
@@ -2205,7 +1919,7 @@
       "price": 49.99,
       "oldPrice": 69.99,
       "unit": "per Stück",
-      "flyerPage": 11,
+      "flyerPage": 16,
       "tags": [
         "Aktionen",
         "Schwerlast",
@@ -2216,7 +1930,7 @@
       ]
     },
     {
-      "id": 4055,
+      "id": 4048,
       "name": "Schwerlastregal schwarz Premium MZLG41, mit Gitterrost",
       "brand": "MONZANA",
       "category": "Aktionen",
@@ -2224,7 +1938,7 @@
       "price": 39.99,
       "oldPrice": 55.99,
       "unit": "per Stück",
-      "flyerPage": 12,
+      "flyerPage": 1,
       "tags": [
         "Aktionen",
         "Schwerlastregal",
@@ -2235,7 +1949,7 @@
       ]
     },
     {
-      "id": 4056,
+      "id": 4049,
       "name": "Smart Display fürs Auto",
       "brand": "BAUHN",
       "category": "Aktionen",
@@ -2243,7 +1957,7 @@
       "price": 29.99,
       "oldPrice": 41.99,
       "unit": "per Stück",
-      "flyerPage": 13,
+      "flyerPage": 2,
       "tags": [
         "Aktionen",
         "Smart",
@@ -2254,215 +1968,175 @@
       ]
     },
     {
-      "id": 4045,
-      "name": "Traktor Lindner + Schwader",
-      "brand": "JAMARA",
-      "category": "Konserven",
-      "store": "HOFER",
-      "price": 79.99,
-      "oldPrice": 99.99,
-      "unit": "per Stück",
-      "flyerPage": 14,
-      "tags": [
-        "Konserven",
-        "Traktor",
-        "Lindner",
-        "Schwader",
-        "Jamara"
-      ]
-    },
-    {
-      "id": 4046,
-      "name": "Ergometer EM8000",
-      "brand": "CHRISTOPEIT",
-      "category": "Konserven",
-      "store": "HOFER",
-      "price": 399.0,
-      "oldPrice": 498.75,
-      "unit": "per Stück",
-      "flyerPage": 15,
-      "tags": [
-        "Konserven",
-        "Ergometer",
-        "Christopeit"
-      ]
-    },
-    {
-      "id": 4047,
-      "name": "Laufband 2in1, Holzoptik",
-      "brand": "CHRISTOPEIT",
-      "category": "Konserven",
-      "store": "HOFER",
-      "price": 439.0,
-      "oldPrice": 548.75,
-      "unit": "per Stück",
-      "flyerPage": 16,
-      "tags": [
-        "Konserven",
-        "Laufband",
-        "Holzoptik",
-        "Christopeit"
-      ]
-    },
-    {
-      "id": 4048,
-      "name": "Kraftstation SP 2000",
-      "brand": "CHRISTOPEIT",
-      "category": "Konserven",
-      "store": "HOFER",
-      "price": 439.0,
-      "oldPrice": 548.75,
-      "unit": "per Stück",
-      "flyerPage": 1,
-      "tags": [
-        "Konserven",
-        "Kraftstation",
-        "Christopeit"
-      ]
-    },
-    {
-      "id": 4049,
-      "name": "Laufband TM 4500 S",
-      "brand": "CHRISTOPEIT",
-      "category": "Konserven",
-      "store": "HOFER",
-      "price": 649.0,
-      "oldPrice": 811.25,
-      "unit": "per Stück",
-      "flyerPage": 2,
-      "tags": [
-        "Konserven",
-        "Laufband",
-        "Christopeit"
-      ]
-    },
-    {
       "id": 4050,
-      "name": "Ride-on Mercedes-Benz SL 400 12 V schwarz",
-      "brand": "JAMARA",
-      "category": "Konserven",
+      "name": "Keramik-Küchen-Accessoires",
+      "brand": "CROFTON",
+      "category": "Aktionen",
       "store": "HOFER",
-      "price": 149.0,
-      "oldPrice": 186.25,
+      "price": 4.99,
+      "oldPrice": 6.99,
       "unit": "per Stück",
       "flyerPage": 3,
       "tags": [
-        "Konserven",
-        "Ride",
-        "Mercedes",
-        "Benz",
-        "Schwarz",
-        "Jamara"
+        "Aktionen",
+        "Keramik",
+        "Küchen",
+        "Accessoires",
+        "Crofton"
       ]
     },
     {
       "id": 4051,
-      "name": "Ride-on Mercedes-Benz SL 400 12 V Pink",
-      "brand": "JAMARA",
-      "category": "Konserven",
+      "name": "Weihnachts-Backartikel",
+      "brand": "CROFTON",
+      "category": "Aktionen",
       "store": "HOFER",
-      "price": 139.0,
-      "oldPrice": 173.75,
+      "price": 1.99,
+      "oldPrice": 2.79,
       "unit": "per Stück",
       "flyerPage": 4,
       "tags": [
-        "Konserven",
-        "Ride",
-        "Mercedes",
-        "Benz",
-        "Pink",
-        "Jamara"
+        "Aktionen",
+        "Weihnachts",
+        "Backartikel",
+        "Crofton"
       ]
     },
     {
       "id": 4052,
-      "name": "Diesel Generator DHY8600SE-T D",
-      "brand": "HYUNDAI",
-      "category": "Konserven",
+      "name": "Weihnachts-Backzubehör",
+      "brand": "CROFTON",
+      "category": "Aktionen",
       "store": "HOFER",
-      "price": 1499.0,
-      "oldPrice": 1873.75,
+      "price": 3.99,
+      "oldPrice": 5.59,
       "unit": "per Stück",
       "flyerPage": 5,
       "tags": [
-        "Konserven",
-        "Diesel",
-        "Generator",
-        "Hyundai"
+        "Aktionen",
+        "Weihnachts",
+        "Backzubehör",
+        "Crofton"
       ]
     },
     {
       "id": 4053,
-      "name": "Wasserrudergerät Colorado",
-      "brand": "CHRISTOPEIT",
-      "category": "Konserven",
+      "name": "Weihnachtsbackartikel",
+      "brand": "CROFTON",
+      "category": "Aktionen",
       "store": "HOFER",
-      "price": 449.0,
-      "oldPrice": 561.25,
+      "price": 2.99,
+      "oldPrice": 4.19,
       "unit": "per Stück",
       "flyerPage": 6,
       "tags": [
-        "Konserven",
-        "Wasserrudergerät",
-        "Colorado",
-        "Christopeit"
+        "Aktionen",
+        "Weihnachtsbackartikel",
+        "Crofton"
       ]
     },
     {
       "id": 4054,
-      "name": "Schwerlast-Eckregal 180 x 70 x 40 cm schwarz Premium MZEL6",
-      "brand": "MONZANA",
-      "category": "Konserven",
+      "name": "Mini-Waffeleisen",
+      "brand": "AMBIANO",
+      "category": "Tiefkühlprodukte",
       "store": "HOFER",
-      "price": 49.99,
-      "oldPrice": 62.49,
+      "price": 5.99,
+      "oldPrice": 8.39,
       "unit": "per Stück",
       "flyerPage": 7,
       "tags": [
-        "Konserven",
-        "Schwerlast",
-        "Eckregal",
-        "Schwarz",
-        "Premium",
-        "Mzel"
+        "Tiefkühlprodukte",
+        "Mini",
+        "Waffeleisen",
+        "Ambiano"
       ]
     },
     {
       "id": 4055,
-      "name": "Schwerlastregal schwarz Premium MZLG41, mit Gitterrost",
-      "brand": "MONZANA",
-      "category": "Konserven",
+      "name": "Premium Küchenmesser",
+      "brand": "GEHRING",
+      "category": "Aktionen",
       "store": "HOFER",
-      "price": 39.99,
-      "oldPrice": 49.99,
+      "price": 24.99,
+      "oldPrice": 34.99,
       "unit": "per Stück",
       "flyerPage": 8,
       "tags": [
-        "Konserven",
-        "Schwerlastregal",
-        "Schwarz",
+        "Aktionen",
         "Premium",
-        "Mzlg",
-        "Gitterrost"
+        "Küchenmesser",
+        "Gehring"
       ]
     },
     {
       "id": 4056,
-      "name": "Smart Display fürs Auto",
-      "brand": "BAUHN",
-      "category": "Konserven",
+      "name": "Thermo Gläser",
+      "brand": "CROFTON",
+      "category": "Aktionen",
       "store": "HOFER",
-      "price": 29.99,
-      "oldPrice": 37.49,
+      "price": 3.99,
+      "oldPrice": 5.59,
       "unit": "per Stück",
       "flyerPage": 9,
       "tags": [
-        "Konserven",
-        "Smart",
-        "Display",
-        "Fürs",
-        "Auto",
-        "Bauhn"
+        "Aktionen",
+        "Thermo",
+        "Gläser",
+        "Crofton"
+      ]
+    },
+    {
+      "id": 4057,
+      "name": "Keks-/Kaffee-/Teedose",
+      "brand": "CROFTON",
+      "category": "Kaffee & Getränke",
+      "store": "HOFER",
+      "price": 3.99,
+      "oldPrice": 5.59,
+      "unit": "per Stück",
+      "flyerPage": 10,
+      "tags": [
+        "Kaffee & Getränke",
+        "Keks",
+        "Kaffee",
+        "Teedose",
+        "Crofton"
+      ]
+    },
+    {
+      "id": 4058,
+      "name": "Raclette-Grill/Fondue",
+      "brand": "AMBIANO",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 14.99,
+      "oldPrice": 20.99,
+      "unit": "per Stück",
+      "flyerPage": 11,
+      "tags": [
+        "Aktionen",
+        "Raclette",
+        "Grill",
+        "Fondue",
+        "Ambiano"
+      ]
+    },
+    {
+      "id": 4059,
+      "name": "Edelstahl Bräter",
+      "brand": "CROFTON",
+      "category": "Aktionen",
+      "store": "HOFER",
+      "price": 29.99,
+      "oldPrice": 41.99,
+      "unit": "per Stück",
+      "flyerPage": 12,
+      "tags": [
+        "Aktionen",
+        "Edelstahl",
+        "Bräter",
+        "Crofton"
       ]
     }
   ]
